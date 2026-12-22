@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read to Speak — Graduation Project Presentation | Saleh Muamar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f4ec;
+      --card: #ffffff;
+      --ink: #181614;
+      --muted: #57534e;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --emerald: #047857;
+      --emerald-soft: #d1fae5;
+      --sky: #0369a1;
+      --sky-soft: #e0f2fe;
+      --border: #e7e5e4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      background: #1c1917;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      background: var(--bg);
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 46px 56px 64px;
+      background:
+        radial-gradient(at 0% 0%, rgba(217, 119, 6, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(4, 120, 87, 0.05) 0px, transparent 45%),
+        var(--bg);
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide.dark {
+      background: linear-gradient(135deg, #1c1917 0%, #292524 100%);
+      color: #fafaf9;
+    }
+
+    .serif { font-family: 'Newsreader', Georgia, serif; }
+    .ltr { direction: ltr; unicode-bidi: isolate; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber-soft);
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .dark .eyebrow {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    h1 {
+      font-size: 46px;
+      line-height: 1.18;
+      margin-top: 14px;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 32px;
+      line-height: 1.25;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 19px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 780px;
+      margin-top: 12px;
+    }
+
+    .dark .subtitle { color: #d6d3d1; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card.amber { background: #fffbeb; border-color: #fde68a; }
+    .card.emerald { background: #ecfdf5; border-color: #a7f3d0; }
+    .card.sky { background: #f0f9ff; border-color: #bae6fd; }
+
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card p, .card li { font-size: 14.5px; color: #44403c; line-height: 1.6; }
+    .card ul { padding-right: 18px; display: grid; gap: 6px; }
+
+    .metric {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .metric.green { color: var(--emerald); }
+    .metric.sky { color: var(--sky); }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #78716c;
+      border-top: 1px solid rgba(120, 113, 108, 0.2);
+      padding-top: 10px;
+    }
+    .dark .slide-footer { color: #a8a29e; border-top-color: rgba(255, 255, 255, 0.14); }
+
+    .formula {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #181614;
+      color: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .formula div { padding: 14px; border-left: 1px solid #3f3a36; }
+    .formula div:last-child { border-left: none; }
+
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e7e5e4;
+      font-size: 13px;
+    }
+
+    .controls button {
+      background: #292524;
+      color: #fff;
+      border: 1px solid #44403c;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .controls button:hover { background: #b45309; border-color: #b45309; }
+
+    .progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .progress-bar {
+      height: 100%;
+      background: #d97706;
+      transition: width 0.25s ease;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; background: #fff; border-radius: 12px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: #f5f5f4; font-weight: 700; }
+
+    .penguin-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #0c0a09;
+      border: 1px solid #44403c;
+      padding: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; display: block; }
+      .controls, .progress { display: none !important; }
+      .deck { max-width: none; aspect-ratio: auto; box-shadow: none; border-radius: 0; }
+      .slide {
+        display: flex !important;
+        width: 100vw;
+        height: 100vh;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide dark active">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="eyebrow">مشروع تخرج · Graduation Project 2026</span>
+        <div class="penguin-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+            <ellipse cx="32" cy="36" rx="18" ry="21" fill="#0c0a09"/>
+            <circle cx="32" cy="20" r="13.5" fill="#0c0a09"/>
+            <ellipse cx="32" cy="39" rx="11.5" ry="15" fill="#faf8f4"/>
+            <ellipse cx="26.5" cy="21" rx="5" ry="5.8" fill="#faf8f4"/>
+            <ellipse cx="37.5" cy="21" rx="5" ry="5.8" fill="#faf8f4"/>
+            <circle cx="27" cy="20.5" r="2.2" fill="#1c1917"/>
+            <circle cx="37" cy="20.5" r="2.2" fill="#1c1917"/>
+            <path d="M27.5 24.5L32 30.5L36.5 24.5C34 23.2 30 23.2 27.5 24.5Z" fill="#f59e0b"/>
+            <ellipse cx="24" cy="56" rx="5.5" ry="2.8" fill="#d97706"/>
+            <ellipse cx="40" cy="56" rx="5.5" ry="2.8" fill="#d97706"/>
+            <path d="M25 43.5C27.5 42.3 30 42.5 32 44C34 42.5 36.5 42.3 39 43.5V50C36.5 48.8 34 49 32 50.5C30 49 27.5 48.8 25 50V43.5Z" fill="#d97706" stroke="#fef3c7" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="serif ltr" style="font-size:62px;">Read <em style="color:#fbbf24;">to</em> Speak</h1>
+        <p style="font-size:26px; font-weight:600; color:#fde68a; margin-top:8px;">منصّة ذكية لتحويل اللغة الإنجليزية من فهمٍ سلبي إلى تحدّثٍ فعّال (<span class="ltr">A2 → C1</span>)</p>
+        <p class="subtitle">نظام تعليمي متكامل يجمع صوت <span class="ltr">Neural HD</span> بمزامنة دقيقة كلمة بكلمة، التظليل الصوتي، الإملاء السمعي، شبكة تفعيل المفردات، وشريك محادثة بالذكاء الاصطناعي.</p>
+        <div style="margin-top:26px; display:flex; gap:14px; flex-wrap:wrap;">
+          <span style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); padding:10px 18px; border-radius:12px; font-size:15px;"><strong>إعداد الطالب:</strong> Saleh Muamar</span>
+          <span class="ltr" style="background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.4); padding:10px 18px; border-radius:12px; font-size:15px; color:#a7f3d0;">WhatsApp: +962 78 041 6659</span>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>© 2026 Saleh Muamar — Read to Speak</span>
+        <span>01 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">02 · المشكلة</span>
+        <h2>لماذا يعجز كثير من المتعلمين عن التحدث رغم سنوات الدراسة؟</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. تعلّم عشوائي ومفصول</h3>
+            <p>فصل القراءة عن الاستماع والقواعد والتحدث يجعل المعلومة حبيسة الذاكرة النظرية دون تطبيق عملي.</p>
+          </div>
+          <div class="card">
+            <h3>2. فهم سلبي بدون إخراج</h3>
+            <p>المتعلم يفهم الكلمة عند رؤيتها، لكنه لا يستطيع استدعاءها أثناء المحادثة لأنه لم يستخدمها فعلياً.</p>
+          </div>
+          <div class="card">
+            <h3>3. ضعف الأدوات الصوتية</h3>
+            <p>الأصوات الآلية وعدم تزامن التظليل مع النطق يضعفان فعالية التدريب السمعي والتظليل (Shadowing).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>02 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 3: SOLUTION -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">03 · الحل</span>
+        <h2>منصّة <span class="ltr serif">Read to Speak</span>: جلسة واحدة 45 دقيقة</h2>
+        <p class="subtitle">كل المهارات الأربع في مسار واحد مترابط ومفتوح بالكامل دون أي اشتراكات أو قيود.</p>
+        <div class="grid-4">
+          <div class="card amber"><div class="metric">6</div><p>مستويات CEFR<br/><strong class="ltr">A2 → C1</strong></p></div>
+          <div class="card sky"><div class="metric sky">36</div><p>وحدة أصلية كاملة<br/>تشمل <strong>Review</strong></p></div>
+          <div class="card emerald"><div class="metric green">18</div><p>درس قواعد<br/>في السياق الحقيقي</p></div>
+          <div class="card"><div class="metric">100%</div><p>دعم ثنائي اللغة<br/><strong>عربي / إنجليزي</strong></p></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>03 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 4: METHODOLOGY -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">04 · المنهجية العلمية</span>
+        <h2>المُدخَل أولاً، المُخرَج ثانياً، والمراجعة تُعزّز الاثنين</h2>
+        <div class="grid-3">
+          <div class="card sky">
+            <h3>Phase 1 · INPUT</h3>
+            <ul>
+              <li><strong>استمع (3–5×):</strong> القطعة مخفية افتراضياً لإتقان الصوت أولاً.</li>
+              <li><strong>ظلِّل (Shadowing):</strong> جملة بجملة مع وقفة تلقائية للترديد.</li>
+              <li><strong>اقرأ بصوت عالٍ:</strong> بعد إظهار القطعة مع النقر على أي كلمة.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Phase 2 · OUTPUT</h3>
+            <ul>
+              <li><strong>شبكة التتبع (5×):</strong> 5 استخدامات حقيقية لتفعيل كل كلمة.</li>
+              <li><strong>أسئلة التحدث (4):</strong> مع تسجيل صوتي وكشف تلقائي للكلمات.</li>
+              <li><strong>شريك AI:</strong> تصحيح القواعد واقتراح صياغة طبيعية.</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>Phase 3 · REVIEW</h3>
+            <ul>
+              <li><strong>وحدة مراجعة لكل مستوى:</strong> تعيد تدوير الكلمات والقواعد.</li>
+              <li><strong>مكتبة القواعد:</strong> مرتبطة مباشرة بكل وحدة دراسية.</li>
+              <li><strong>ورقة طباعة A4:</strong> للمذاكرة الورقية السريعة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="formula ltr">
+          <div style="color:#7dd3fc;">Listen · Shadow · Read = INPUT</div>
+          <div style="color:#6ee7b7;">Active Vocab · Speak = OUTPUT</div>
+          <div style="color:#fcd34d;">Review reinforces both</div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>04 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 5: CURRICULUM -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">05 · المنهج الدراسي</span>
+        <h2>مبني على مراجع عالمية: <span class="ltr">Oxford 3000/5000 · British Council · Cambridge</span></h2>
+        <table>
+          <thead>
+            <tr><th>المستوى</th><th>الوحدات المدمجة</th><th>كلمات/وحدة</th><th>أمثلة القواعد المربوطة</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="ltr"><strong>A2 Foundation</strong></td><td>5 وحدات + Review</td><td>20 كلمة + عربي</td><td class="ltr">going to / will · Past Simple vs Continuous</td></tr>
+            <tr><td class="ltr"><strong>B1 Core</strong></td><td>5 وحدات + Review</td><td>15 كلمة + عربي</td><td class="ltr">but / however · in order to / so that</td></tr>
+            <tr><td class="ltr"><strong>B1+ Bridge</strong></td><td>5 وحدات + Review</td><td>15 كلمة + عربي</td><td class="ltr">Modals of Deduction · Relative Clauses</td></tr>
+            <tr><td class="ltr"><strong>B2 Advanced</strong></td><td>5 وحدات + Review</td><td>15 كلمة + عربي</td><td class="ltr">although vs despite · Third Conditional</td></tr>
+            <tr><td class="ltr"><strong>B2+ Near-Adv.</strong></td><td>5 وحدات + Review</td><td>15 كلمة + عربي</td><td class="ltr">Participle Clauses · Past Modals</td></tr>
+            <tr><td class="ltr"><strong>C1 Mastery</strong></td><td>5 وحدات + Review</td><td>15 كلمة + عربي</td><td class="ltr">Inversion · Cleft Sentences</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>05 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 6: NEURAL HD AUDIO & SYNC -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">06 · ابتكار الصوت البشري والمزامنة</span>
+        <h2>صوت <span class="ltr">Neural HD</span> مع تزامن دقيق كلمةً بكلمة (<span class="ltr">142/142</span>)</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>كيف يعمل المحرّك؟</h3>
+            <ul>
+              <li>توليد صوت MP3 طبيعي عبر <span class="ltr"><strong>msedge-tts</strong></span> بـ 5 أصوات (<span class="ltr">Guy, Aria, Jenny, Ryan, Sonia</span>).</li>
+              <li>التقاط طوابع زمنية حقيقية لكل كلمة (<span class="ltr"><strong>WordBoundary</strong></span>).</li>
+              <li>مزامنة بـ <span class="ltr"><strong>requestAnimationFrame</strong></span> بسرعة 60 إطار/ثانية وبحث ثنائي دقيق.</li>
+              <li>دعم سرعات <span class="ltr">0.75x / 1x / 1.25x</span> مع حفظ نبرة الصوت (<span class="ltr">preservesPitch</span>).</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>أداء فعلي مُقاس</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px;">
+              <div><div class="metric green">142/142</div><p>تطابق كلمات وحدة B1 كاملة</p></div>
+              <div><div class="metric sky">35ms</div><p>سرعة الإعادة من الكاش</p></div>
+            </div>
+            <p style="margin-top:14px;">مع بديل تلقائي لصوت المتصفح في حال انقطاع الشبكة.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>06 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 7: LISTEN & TYPE -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">07 · ميزة Listen &amp; Type</span>
+        <h2>دمج <span class="ltr">Dictation</span> و<span class="ltr">Dictogloss</span> مع حساب الدقة الفوري</h2>
+        <div class="grid-2">
+          <div class="card sky">
+            <h3>الوضع الأول: Dictation (جملة بجملة)</h3>
+            <ul>
+              <li>تسمع جملة مخفية، تكتب ما سمعته، وتحصل على سكور (%).</li>
+              <li>خوارزمية <span class="ltr"><strong>LCS Word Diff</strong></span> + <span class="ltr"><strong>Levenshtein Distance</strong></span> للأخطاء الإملائية.</li>
+              <li>تلوين فوري: أخضر (صحيح) · أصفر (خطأ إملائي) · أحمر متقطع (ناقص).</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>الوضع الثاني: Dictogloss (فهم المعنى)</h3>
+            <ul>
+              <li>تستمع للقطعة كاملة وتكتب بأسلوبك ما فهمته.</li>
+              <li>يقيس نسبة تغطية كلمات الوحدة المفتاحية.</li>
+              <li>يعرض نسختك جنباً إلى جنب مع النص الأصلي لاكتشاف الفجوات.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>07 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 8: OUTPUT & WORD TRACKING -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">08 · تفعيل المفردات</span>
+        <h2>قاعدة الـ 5 استخدامات: من كلمة مفهومة إلى كلمة <span class="ltr">Activated</span></h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>بطاقات المفردات (4 أزرار نطق)</h3>
+            <p>كل كلمة تحتوي على النوع، المعنى في السياق، مثال، تلميح عربي، و4 أزرار نطق مستقلة: <strong class="ltr">Word · All · Meaning · Example</strong>.</p>
+          </div>
+          <div class="card emerald">
+            <h3>شبكة التتبع الدائمة (SQLite)</h3>
+            <p>5 مربعات تفاعلية لكل كلمة + عمود <strong>Example I used it</strong> لحفظ جملتك الخاصة + تصفية (<span class="ltr">All / In Progress / Activated</span>).</p>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">أسئلة تحدث شخصية (4)</span>
+          <span class="pill">تسجيل صوتي عبر SpeechRecognition</span>
+          <span class="pill">ورقة عمل قابلة للطباعة A4</span>
+          <span class="pill">مؤقت جلسة 45 دقيقة</span>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>08 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 9: AI STUDY PARTNER -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">09 · الذكاء الاصطناعي</span>
+        <h2>شريك المحادثة الذكي + مولّد الوحدات غير المحدود</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>AI Study Partner</h3>
+            <ul>
+              <li>يدعم <span class="ltr">Gemini API</span> و<span class="ltr">OpenAI API</span> مع <strong>Local Coach Mode</strong> يعمل فوراً بدون مفتاح.</li>
+              <li>4 أوامر بداية جاهزة + وضع محادثة صوتية.</li>
+              <li>يعرض: <strong>تصحيح القواعد</strong> + <strong>صياغة أكثر طبيعية</strong> + <strong>احتساب تلقائي للكلمات</strong> في SQLite.</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>AI Unit Generator</h3>
+            <ul>
+              <li>أدخل أي موضوع + أي مستوى (<span class="ltr">A2–C1</span>).</li>
+              <li>يولّد وحدة كاملة بالقطعة، القاعدة، المفردات، وأسئلة التحدث.</li>
+              <li>تُحفظ تلقائياً في قاعدة البيانات وتفتح في مساحة التعلّم مباشرة.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>09 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 10: TECH STACK -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">10 · التقنيات والهندسة</span>
+        <h2>حزمة تقنيات حديثة، آمنة، وصارمة الأنواع</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Frontend</h3>
+            <p class="ltr"><strong>Next.js 16.5.3</strong> (App Router)<br/>React 19.3.1 · TypeScript Strict<br/>Tailwind CSS v4 · RTL/LTR</p>
+          </div>
+          <div class="card">
+            <h3>Backend &amp; Data</h3>
+            <p class="ltr">Route Handlers + <strong>Zod</strong><br/>SQLite (<strong>better-sqlite3</strong>, WAL)<br/>Prepared Parameterized Queries</p>
+          </div>
+          <div class="card">
+            <h3>Audio &amp; Testing</h3>
+            <p class="ltr"><strong>msedge-tts</strong> Neural HD<br/>Web Speech Recognition API<br/><strong>Vitest 3.2.7</strong> Unit Tests</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>10 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 11: VERIFICATION -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">11 · الاختبارات والجودة</span>
+        <h2>نتائج التحقق الفعلي من المشروع</h2>
+        <div class="grid-4">
+          <div class="card emerald"><div class="metric green">0</div><p>أخطاء TypeScript<br/><span class="ltr">tsc --noEmit</span></p></div>
+          <div class="card emerald"><div class="metric green">14/14</div><p>اختبارات Vitest<br/>ناجحة 100%</p></div>
+          <div class="card sky"><div class="metric sky">13/13</div><p>مسارات Next.js<br/>بناء إنتاج ناجح</p></div>
+          <div class="card amber"><div class="metric">100%</div><p>تطابق المزامنة<br/><span class="ltr">142/142 words</span></p></div>
+        </div>
+        <div class="card" style="margin-top:16px;">
+          <p><strong>تشمل الاختبارات:</strong> منطق التفعيل (`0..5`)، كشف الكلمات وتصريفاتها، دقة `LCS Diff` والأخطاء الإملائية في `Listen & Type`، سلامة جميع الوحدات الـ 36 وروابط القواعد الـ 18، وحفظ البيانات الفعلي في SQLite.</p>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>11 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 12: CLOSING -->
+    <section class="slide dark">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="eyebrow">12 · الخاتمة والتطوير المستقبلي</span>
+        <span class="ltr" style="font-size:13px; color:#a8a29e;">Thank You</span>
+      </div>
+      <div>
+        <h1 class="serif">شكراً لاستماعكم</h1>
+        <p class="subtitle">التطوير المستقبلي: دمج محرّك <span class="ltr"><strong>Kokoro-82M</strong></span> المحلي أو <span class="ltr"><strong>ElevenLabs</strong></span>، تقييم النطق على مستوى الفونيم، حسابات متعددة المستخدمين، وتحويل التطبيق إلى <span class="ltr"><strong>PWA</strong></span>.</p>
+        <div style="margin-top:32px; display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+          <span style="background:#f59e0b; color:#181614; font-weight:700; padding:12px 22px; border-radius:12px; font-size:16px;">Saleh Muamar</span>
+          <span class="ltr" style="border:1px solid #44403c; padding:12px 20px; border-radius:12px; font-size:15px;">WhatsApp: +962 78 041 6659</span>
+          <span class="ltr" style="border:1px solid #44403c; padding:12px 20px; border-radius:12px; font-size:15px; color:#fcd34d;">http://localhost:3000</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>© 2026 Saleh Muamar — Read to Speak</span>
+        <span>12 / 12</span>
+      </div>
+    </section>
+
+    <div class="progress"><div class="progress-bar" id="bar"></div></div>
+  </main>
+
+  <div class="controls">
+    <button type="button" id="prevBtn">السابق →</button>
+    <span id="counter">1 / 12</span>
+    <button type="button" id="nextBtn">← التالي</button>
+    <button type="button" id="fsBtn">ملء الشاشة</button>
+    <button type="button" onclick="window.print()">تصدير PDF</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const bar = document.getElementById('bar');
+    const counter = document.getElementById('counter');
+    let current = 0;
+
+    function show(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      bar.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => show(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => show(current + 1));
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.getElementById('deck').requestFullscreen();
+      else document.exitFullscreen();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current + 1);
+      if (e.key === 'ArrowRight') show(current - 1);
+    });
+
+    show(0);
+  </script>
+</body>
+</html>

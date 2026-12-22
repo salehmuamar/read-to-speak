@@ -1,0 +1,117 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import {
+  appendAiMessage,
+  clearAiMessages,
+  getAiMessages,
+  getWordTracking,
+  upsertWordTracking,
+} from "@/db/client";
+import { getUnitByIdServer } from "@/data/curriculum";
+import { runAiStudyPartner } from "@/lib/ai-coach";
+
+const PostAiSchema = z.object({
+  unitId: z.string().min(1).max(120),
+  message: z.string().trim().min(1).max(2000),
+});
+
+export async function GET(request: Request): Promise<NextResponse> {
+  try {
+    const { searchParams } = new URL(request.url);
+    const unitId = searchParams.get("unitId")?.trim();
+    if (!unitId) {
+      return NextResponse.json(
+        { error: "unitId query parameter is required." },
+        { status: 400 },
+      );
+    }
+    const messages = getAiMessages(unitId);
+    return NextResponse.json({ messages });
+  } catch {
+    return NextResponse.json(
+      { error: "Failed to load AI messages." },
+      { status: 500 },
+    );
+  }
+}
+
+export async function POST(request: Request): Promise<NextResponse> {
+  try {
+    const body: unknown = await request.json();
+    const parsed = PostAiSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Invalid message payload." },
+        { status: 400 },
+      );
+    }
+
+    const unit = getUnitByIdServer(parsed.data.unitId);
+    if (!unit) {
+      return NextResponse.json({ error: "Unit not found." }, { status: 404 });
+    }
+
+    const userMsg = appendAiMessage({
+      unitId: unit.id,
+      role: "user",
+      content: parsed.data.message,
+    });
+
+    const coachResult = await runAiStudyPartner(unit, parsed.data.message);
+
+    // Auto-credit every target word detected in the learner's response
+    for (const wordText of coachResult.detectedWords) {
+      const vocab = unit.vocabulary.find(
+        (v) => v.word.toLowerCase() === wordText.toLowerCase(),
+      );
+      if (vocab) {
+        upsertWordTracking(unit.id, vocab.id, {
+          increment: true,
+          exampleUsed: parsed.data.message.slice(0, 180),
+        });
+      }
+    }
+
+    const assistantMsg = appendAiMessage({
+      unitId: unit.id,
+      role: "assistant",
+      content: coachResult.naturalReply,
+      grammarCorrection: coachResult.grammarCorrection,
+      naturalUpgrade: coachResult.naturalUpgrade,
+      detectedWords: coachResult.detectedWords,
+    });
+
+    const wordTracking = getWordTracking(unit.id);
+    return NextResponse.json({
+      userMessage: userMsg,
+      assistantMessage: assistantMsg,
+      mode: coachResult.mode,
+      wordTracking,
+    });
+  } catch {
+    return NextResponse.json(
+      { error: "Failed to run AI study partner." },
+      { status: 500 },
+    );
+  }
+}
+
+export async function DELETE(request: Request): Promise<NextResponse> {
+  try {
+    const { searchParams } = new URL(request.url);
+    const unitId = searchParams.get("unitId")?.trim();
+    if (!unitId) {
+      return NextResponse.json(
+        { error: "unitId query parameter is required." },
+        { status: 400 },
+      );
+    }
+    clearAiMessages(unitId);
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json(
+      { error: "Failed to clear AI messages." },
+      { status: 500 },
+    );
+  }
+}

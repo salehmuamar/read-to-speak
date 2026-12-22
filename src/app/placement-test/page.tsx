@@ -1,0 +1,161 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
+import { PLACEMENT_QUESTIONS } from "@/data/curriculum/placement";
+import { getLevelInfo } from "@/data/curriculum/levels";
+import { scorePlacementTest, type PlacementResult } from "@/lib/learning-logic";
+import { useLocale } from "@/components/LocaleProvider";
+
+export default function PlacementTestPage() {
+  const { locale } = useLocale();
+  const [answers, setAnswers] = useState<number[]>(() =>
+    PLACEMENT_QUESTIONS.map(() => -1),
+  );
+  const [result, setResult] = useState<PlacementResult | null>(null);
+
+  const allAnswered = answers.every((a) => a >= 0);
+
+  const handleSubmit = () => {
+    const scored = scorePlacementTest(
+      answers,
+      PLACEMENT_QUESTIONS.map((q) => q.correctIndex),
+    );
+    setResult(scored);
+    fetch("/api/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ currentLevel: scored.recommendedLevel }),
+    }).catch(() => {
+      // Non-fatal preference update
+    });
+  };
+
+  const handleReset = () => {
+    setAnswers(PLACEMENT_QUESTIONS.map(() => -1));
+    setResult(null);
+  };
+
+  const recommendedInfo = result ? getLevelInfo(result.recommendedLevel) : null;
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-stone-900">
+          {locale === "ar"
+            ? "اختبار تحديد المستوى (A2 → C1)"
+            : "Vocabulary Placement Test (A2 → C1)"}
+        </h1>
+        <p className="mt-1 text-sm text-stone-600">
+          {locale === "ar"
+            ? "اختر الكلمة الأنسب للسياق في كل جملة لتحديد أفضل نقطة بداية لك."
+            : "Choose the word that fits each context best to find your recommended starting tier."}
+        </p>
+      </div>
+
+      {result && recommendedInfo && (
+        <section className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6 shadow-sm">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800">
+            <CheckCircle2 className="h-4 w-4" />
+            <span>
+              Score: {result.score} / {result.total}
+            </span>
+          </div>
+          <h2 className="mt-2 text-2xl font-bold text-stone-900">
+            Recommended Level: {result.recommendedLevel}
+          </h2>
+          <p className="mt-1 text-sm text-stone-700">
+            {locale === "ar" ? result.arabicSummary : result.summary}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href={`/learn/${encodeURIComponent(recommendedInfo.id)}/${encodeURIComponent(recommendedInfo.previewUnitId)}`}
+              className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
+            >
+              <span>Start {recommendedInfo.id} Unit Now</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-50"
+            >
+              <RotateCcw className="h-4 w-4" />
+              <span>Retake Test</span>
+            </button>
+          </div>
+        </section>
+      )}
+
+      <div className="space-y-4">
+        {PLACEMENT_QUESTIONS.map((q, qIdx) => (
+          <div
+            key={q.id}
+            className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
+            dir="ltr"
+          >
+            <div className="flex items-center justify-between text-xs font-bold text-stone-400">
+              <span>Question {qIdx + 1} of {PLACEMENT_QUESTIONS.length}</span>
+              <span className="rounded bg-stone-100 px-2 py-0.5 text-stone-600">
+                {q.level}
+              </span>
+            </div>
+            <p className="mt-2 text-base font-medium text-stone-900">
+              {q.sentence}
+            </p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {q.options.map((option, optIdx) => {
+                const selected = answers[qIdx] === optIdx;
+                const isCorrect = result && optIdx === q.correctIndex;
+                const isWrongSelected =
+                  result && selected && optIdx !== q.correctIndex;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    disabled={Boolean(result)}
+                    onClick={() =>
+                      setAnswers((prev) =>
+                        prev.map((val, i) => (i === qIdx ? optIdx : val)),
+                      )
+                    }
+                    className={`rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition ${
+                      isCorrect
+                        ? "border-emerald-600 bg-emerald-50 text-emerald-900"
+                        : isWrongSelected
+                          ? "border-rose-500 bg-rose-50 text-rose-900"
+                          : selected
+                            ? "border-stone-900 bg-stone-900 text-white"
+                            : "border-stone-200 bg-stone-50 text-stone-800 hover:border-amber-400"
+                    }`}
+                  >
+                    {option}
+                  </button>
+                );
+              })}
+            </div>
+            {result && (
+              <p className="mt-2.5 text-xs text-stone-600">{q.explanation}</p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {!result && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            disabled={!allAnswered}
+            onClick={handleSubmit}
+            className="rounded-xl bg-amber-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-700 disabled:opacity-40"
+          >
+            {allAnswered
+              ? "See My Level"
+              : `Answer all questions (${answers.filter((a) => a >= 0).length}/${PLACEMENT_QUESTIONS.length})`}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read to Speak — Graduation Project Presentation | Saleh Muamar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f4ec;
+      --card: #ffffff;
+      --ink: #181614;
+      --muted: #57534e;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --emerald: #047857;
+      --sky: #0369a1;
+      --border: #e7e5e4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #1c1917;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      background: var(--bg);
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 46px 56px 64px;
+      background:
+        radial-gradient(at 0% 0%, rgba(217, 119, 6, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(4, 120, 87, 0.05) 0px, transparent 45%),
+        var(--bg);
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide.dark {
+      background: linear-gradient(135deg, #1c1917 0%, #292524 100%);
+      color: #fafaf9;
+    }
+
+    .serif { font-family: 'Newsreader', Georgia, serif; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber-soft);
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .dark .eyebrow {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    h1 { font-size: 54px; line-height: 1.12; margin-top: 14px; font-weight: 700; }
+    h2 { font-size: 33px; line-height: 1.22; margin-top: 10px; font-weight: 700; }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 780px;
+      margin-top: 12px;
+    }
+    .dark .subtitle { color: #d6d3d1; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card.amber { background: #fffbeb; border-color: #fde68a; }
+    .card.emerald { background: #ecfdf5; border-color: #a7f3d0; }
+    .card.sky { background: #f0f9ff; border-color: #bae6fd; }
+
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p, .card li { font-size: 14px; color: #44403c; line-height: 1.6; }
+    .card ul { padding-left: 18px; display: grid; gap: 6px; }
+
+    .metric {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .metric.green { color: var(--emerald); }
+    .metric.sky { color: var(--sky); }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #78716c;
+      border-top: 1px solid rgba(120, 113, 108, 0.2);
+      padding-top: 10px;
+    }
+    .dark .slide-footer { color: #a8a29e; border-top-color: rgba(255, 255, 255, 0.14); }
+
+    .formula {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #181614;
+      color: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .formula div { padding: 14px; border-right: 1px solid #3f3a36; }
+    .formula div:last-child { border-right: none; }
+
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e7e5e4;
+      font-size: 13px;
+    }
+
+    .controls button {
+      background: #292524;
+      color: #fff;
+      border: 1px solid #44403c;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .controls button:hover { background: #b45309; border-color: #b45309; }
+
+    .progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .progress-bar {
+      height: 100%;
+      background: #d97706;
+      transition: width 0.25s ease;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; background: #fff; border-radius: 12px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f5f5f4; font-weight: 700; }
+
+    .penguin-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #0c0a09;
+      border: 1px solid #44403c;
+      padding: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; display: block; }
+      .controls, .progress { display: none !important; }
+      .deck { max-width: none; aspect-ratio: auto; box-shadow: none; border-radius: 0; }
+      .slide {
+        display: flex !important;
+        width: 100vw;
+        height: 100vh;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide dark active">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="eyebrow">Graduation Project · 2026</span>
+        <div class="penguin-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="52" height="52">
+            <ellipse cx="32" cy="36" rx="18" ry="21" fill="#0c0a09"/>
+            <circle cx="32" cy="20" r="13.5" fill="#0c0a09"/>
+            <ellipse cx="32" cy="39" rx="11.5" ry="15" fill="#faf8f4"/>
+            <ellipse cx="26.5" cy="21" rx="5" ry="5.8" fill="#faf8f4"/>
+            <ellipse cx="37.5" cy="21" rx="5" ry="5.8" fill="#faf8f4"/>
+            <circle cx="27" cy="20.5" r="2.2" fill="#1c1917"/>
+            <circle cx="37" cy="20.5" r="2.2" fill="#1c1917"/>
+            <path d="M27.5 24.5L32 30.5L36.5 24.5C34 23.2 30 23.2 27.5 24.5Z" fill="#f59e0b"/>
+            <ellipse cx="24" cy="56" rx="5.5" ry="2.8" fill="#d97706"/>
+            <ellipse cx="40" cy="56" rx="5.5" ry="2.8" fill="#d97706"/>
+            <path d="M25 43.5C27.5 42.3 30 42.5 32 44C34 42.5 36.5 42.3 39 43.5V50C36.5 48.8 34 49 32 50.5C30 49 27.5 48.8 25 50V43.5Z" fill="#d97706" stroke="#fef3c7" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="serif" style="font-size:66px;">Read <em style="color:#fbbf24;">to</em> Speak</h1>
+        <p style="font-size:23px; font-weight:600; color:#fde68a; margin-top:8px;">Turning Passive English into Active Speaking (A2 → C1)</p>
+        <p class="subtitle">An integrated full-stack learning platform combining Neural HD audio with millisecond word sync, Shadowing, Dictation &amp; Dictogloss, a 5-use vocabulary activation grid, and an AI Study Partner.</p>
+        <div style="margin-top:26px; display:flex; gap:12px; flex-wrap:wrap;">
+          <span style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); padding:10px 18px; border-radius:12px; font-size:14.5px;"><strong>Built by:</strong> Saleh Muamar</span>
+          <span style="background:rgba(14,165,233,0.16); border:1px solid rgba(14,165,233,0.4); padding:10px 18px; border-radius:12px; font-size:14.5px; color:#bae6fd;">linkedin.com/in/saleh-muamar</span>
+          <span style="background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.4); padding:10px 18px; border-radius:12px; font-size:14.5px; color:#a7f3d0;">+962 78 041 6659</span>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Read to Speak · Built by Saleh Muamar</span>
+        <span>01 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">02 · The Problem</span>
+        <h2 class="serif">Why do learners stay stuck after years of studying?</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Scattered Study</h3>
+            <p>Separating listening, reading, grammar, and speaking leaves learners memorizing isolated rules without real communication flow.</p>
+          </div>
+          <div class="card">
+            <h3>2. Passive Recognition</h3>
+            <p>Learners recognize vocabulary on screen, yet fail to retrieve those words spontaneously during real conversation.</p>
+          </div>
+          <div class="card">
+            <h3>3. Weak Audio Tools</h3>
+            <p>Robotic browser TTS voices and unsynchronized highlights reduce the effectiveness of shadowing and listening practice.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>02 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 3: SOLUTION -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">03 · The Solution</span>
+        <h2 class="serif">One Unified System · 45-Minute Sessions</h2>
+        <p class="subtitle">All four language skills combined inside a single structured workspace — fully unlocked and bilingual (English / Arabic RTL).</p>
+        <div class="grid-4">
+          <div class="card amber"><div class="metric">6</div><p>CEFR Levels<br/><strong>A2 → C1</strong></p></div>
+          <div class="card sky"><div class="metric sky">36</div><p>Original Units<br/>incl. <strong>Reviews</strong></p></div>
+          <div class="card emerald"><div class="metric green">18</div><p>Grammar in Context<br/>Lessons</p></div>
+          <div class="card"><div class="metric">100%</div><p>Bilingual UI<br/><strong>EN / AR RTL</strong></p></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>03 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 4: METHODOLOGY -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">04 · Pedagogical Methodology</span>
+        <h2 class="serif">Input First · Output Second · Review Reinforces Both</h2>
+        <div class="grid-3">
+          <div class="card sky">
+            <h3>Phase 1 · INPUT</h3>
+            <ul>
+              <li><strong>Listen (3–5×):</strong> Passage hidden by default to train pronunciation first.</li>
+              <li><strong>Shadow:</strong> Sentence-by-sentence repetition with auto pause countdown.</li>
+              <li><strong>Read Aloud:</strong> Reveal text with word-by-word click-to-jump playback.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Phase 2 · OUTPUT</h3>
+            <ul>
+              <li><strong>5-Use Tracking Grid:</strong> 5 real uses move a word to <em>Activated</em>.</li>
+              <li><strong>4 Speaking Prompts:</strong> Built-in SpeechRecognition recording.</li>
+              <li><strong>AI Study Partner:</strong> Grammar fixes, upgrades &amp; auto-crediting.</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>Phase 3 · REVIEW</h3>
+            <ul>
+              <li><strong>Review Units:</strong> Recycle vocabulary and grammar at every tier.</li>
+              <li><strong>Grammar Library:</strong> Linked directly from each unit passage.</li>
+              <li><strong>Print Sheet (A4):</strong> Clean printable worksheet for offline study.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="formula">
+          <div style="color:#7dd3fc;">Listen · Shadow · Read = INPUT</div>
+          <div style="color:#6ee7b7;">Active Vocab · Speak = OUTPUT</div>
+          <div style="color:#fcd34d;">Review reinforces both</div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>04 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 5: CURRICULUM -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">05 · CEFR Curriculum</span>
+        <h2 class="serif">Aligned with Oxford 3000/5000, British Council &amp; Cambridge</h2>
+        <table>
+          <thead>
+            <tr><th>Level</th><th>Built-in Units</th><th>Vocab / Unit</th><th>Linked Grammar Focus</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A2 Foundation</strong></td><td>5 Units + Review</td><td>20 words + AR</td><td>going to / will · Past Simple vs Continuous</td></tr>
+            <tr><td><strong>B1 Core</strong></td><td>5 Units + Review</td><td>15 words + AR</td><td>but / however · in order to / so that</td></tr>
+            <tr><td><strong>B1+ Bridge</strong></td><td>5 Units + Review</td><td>15 words + AR</td><td>Modals of Deduction · Relative Clauses</td></tr>
+            <tr><td><strong>B2 Advanced</strong></td><td>5 Units + Review</td><td>15 words + AR</td><td>although vs despite · Third Conditional</td></tr>
+            <tr><td><strong>B2+ Near-Adv.</strong></td><td>5 Units + Review</td><td>15 words + AR</td><td>Participle Clauses · Past Modals</td></tr>
+            <tr><td><strong>C1 Mastery</strong></td><td>5 Units + Review</td><td>15 words + AR</td><td>Inversion · Cleft Sentences</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>05 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 6: NEURAL HD AUDIO -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">06 · Neural HD Audio &amp; Exact Sync</span>
+        <h2 class="serif">Studio Voices with 1-to-1 Millisecond Karaoke Sync</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Engineering Highlights</h3>
+            <ul>
+              <li><strong>msedge-tts</strong> generating crisp MP3 with 5 US/UK voices (<em>Guy, Aria, Jenny, Ryan, Sonia</em>).</li>
+              <li>Buffered JSON frame parsing extracts exact <strong>WordBoundary</strong> timestamps.</li>
+              <li>60fps <strong>requestAnimationFrame</strong> binary-search sync with interactive seek timeline bar.</li>
+              <li>Real-time <strong>Speed (0.75x / 1x / 1.25x)</strong> with <code>preservesPitch</code> and live <strong>Repeat (1x–5x)</strong>.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Measured Performance</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px;">
+              <div><div class="metric green">142/142</div><p>Exact word-sync match on B1 Unit 01</p></div>
+              <div><div class="metric sky">35ms</div><p>Cached instant audio replay</p></div>
+            </div>
+            <p style="margin-top:14px;">Automatic browser Web Speech API fallback guarantees reliability offline.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>06 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 7: LISTEN & TYPE -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">07 · Listen &amp; Type</span>
+        <h2 class="serif">Dictation &amp; Dictogloss with Word-Level Diff Scoring</h2>
+        <div class="grid-2">
+          <div class="card sky">
+            <h3>Mode 1 · Dictation (Sentence by Sentence)</h3>
+            <ul>
+              <li>Listen to each hidden sentence, type it, and receive an instant accuracy score (%).</li>
+              <li><strong>LCS Word Diff</strong> + <strong>Levenshtein Distance</strong> detects close typos even next to missing words.</li>
+              <li>Color-coded feedback: green (correct), amber (typo), red dashed (missing), strikethrough (extra).</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>Mode 2 · Dictogloss (Meaning Reconstruction)</h3>
+            <ul>
+              <li>Listen to the full passage and rewrite what you understood in your own words.</li>
+              <li>Measures target vocabulary coverage (%) and lists captured vs. missed words.</li>
+              <li>Side-by-side comparison against the original passage.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>07 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 8: OUTPUT & TRACKING -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">08 · Vocabulary Activation</span>
+        <h2 class="serif">The 5-Use Rule: Turning Passive Words Active</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Vocabulary Cards (4 Audio Buttons)</h3>
+            <p>Each word includes part of speech, contextual meaning, example, Arabic hint, and 4 independent audio buttons: <strong>Word · All · Meaning · Example</strong>.</p>
+          </div>
+          <div class="card emerald">
+            <h3>Persistent Word Tracking Grid (SQLite)</h3>
+            <p>5 interactive checkboxes per word, an editable <strong>Example I used it</strong> note column, status filters (<em>All / In Progress / Activated</em>), and live unit progress meter.</p>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">4 Personal Speaking Prompts</span>
+          <span class="pill">Browser Voice Recording (STT)</span>
+          <span class="pill">A4 Printable Practice Sheet</span>
+          <span class="pill">45-Min Session Timer</span>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>08 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 9: AI PARTNER -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">09 · AI Capabilities</span>
+        <h2 class="serif">AI Study Partner &amp; Unlimited Unit Generator</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>AI Study Partner</h3>
+            <ul>
+              <li>Supports <strong>Gemini API</strong> &amp; <strong>OpenAI API</strong> with an instant zero-key <strong>Local Coach Mode</strong>.</li>
+              <li>4 quick starter prompts plus voice input &amp; spoken replies.</li>
+              <li>Returns grammar corrections, native-sounding upgrades, and <strong>auto-credits detected target words</strong> in SQLite.</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>AI Unit Generator</h3>
+            <ul>
+              <li>Enter any topic and target CEFR level (A2–C1).</li>
+              <li>Generates a complete unit (passage, grammar focus, vocabulary, 4 prompts).</li>
+              <li>Persists directly to SQLite and opens in the full interactive workspace.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>09 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 10: TECH STACK -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">10 · Architecture &amp; Tech Stack</span>
+        <h2 class="serif">Modern, Type-Safe Full-Stack Engineering</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Frontend</h3>
+            <p><strong>Next.js 16.5.3</strong> (App Router)<br/>React 19.3.1 · TypeScript Strict<br/>Tailwind CSS v4 · RTL/LTR</p>
+          </div>
+          <div class="card">
+            <h3>Backend &amp; Storage</h3>
+            <p>Route Handlers + <strong>Zod</strong><br/>SQLite (<strong>better-sqlite3</strong>, WAL)<br/>Parameterized SQL Queries</p>
+          </div>
+          <div class="card">
+            <h3>Audio &amp; QA</h3>
+            <p><strong>msedge-tts</strong> Neural HD<br/>Web Speech Recognition API<br/><strong>Vitest 3.2.7</strong> Unit Tests</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>10 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 11: VERIFICATION -->
+    <section class="slide">
+      <div>
+        <span class="eyebrow">11 · Quality &amp; Verification</span>
+        <h2 class="serif">Verified Testing &amp; Build Results</h2>
+        <div class="grid-4">
+          <div class="card emerald"><div class="metric green">0</div><p>TypeScript Errors<br/><code>tsc --noEmit</code></p></div>
+          <div class="card emerald"><div class="metric green">14/14</div><p>Vitest Unit Tests<br/>100% Passing</p></div>
+          <div class="card sky"><div class="metric sky">13/13</div><p>Next.js Routes<br/>Production Build</p></div>
+          <div class="card amber"><div class="metric">100%</div><p>Word Sync Match<br/>142 / 142 Words</p></div>
+        </div>
+        <div class="card" style="margin-top:16px;">
+          <p><strong>Automated coverage:</strong> 5-use activation clamping, inflection-aware target word detection, LCS diff + typo tolerance, curriculum integrity across all 36 units &amp; 18 grammar lessons, and live SQLite persistence checks.</p>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>11 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 12: CLOSING -->
+    <section class="slide dark">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="eyebrow">12 · Future Work &amp; Closing</span>
+        <span style="font-size:13px; color:#a8a29e;">Live Demo Ready</span>
+      </div>
+      <div>
+        <h1 class="serif">Thank You</h1>
+        <p class="subtitle">Future Roadmap: Offline local neural TTS (<strong>Kokoro-82M</strong>) or <strong>ElevenLabs</strong> integration, phoneme-level pronunciation scoring, multi-user accounts, and installable mobile <strong>PWA</strong>.</p>
+        <div style="margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+          <span style="background:#f59e0b; color:#181614; font-weight:700; padding:12px 22px; border-radius:12px; font-size:16px;">Saleh Muamar</span>
+          <span style="border:1px solid #44403c; padding:12px 20px; border-radius:12px; font-size:14.5px; color:#bae6fd;">linkedin.com/in/saleh-muamar</span>
+          <span style="border:1px solid #44403c; padding:12px 20px; border-radius:12px; font-size:14.5px;">WhatsApp: +962 78 041 6659</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Read to Speak · Built by Saleh Muamar</span>
+        <span>12 / 12</span>
+      </div>
+    </section>
+
+    <div class="progress"><div class="progress-bar" id="bar"></div></div>
+  </main>
+
+  <div class="controls">
+    <button type="button" id="prevBtn">← Prev</button>
+    <span id="counter">1 / 12</span>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="fsBtn">Fullscreen</button>
+    <button type="button" onclick="window.print()">Export PDF</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const bar = document.getElementById('bar');
+    const counter = document.getElementById('counter');
+    let current = 0;
+
+    function show(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      bar.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => show(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => show(current + 1));
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.getElementById('deck').requestFullscreen();
+      else document.exitFullscreen();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(current + 1);
+      if (e.key === 'ArrowLeft') show(current - 1);
+    });
+
+    show(0);
+  </script>
+</body>
+</html>

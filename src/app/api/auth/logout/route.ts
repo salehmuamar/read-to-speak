@@ -8,7 +8,7 @@ import {
 export async function POST(request: Request): Promise<NextResponse> {
   try {
     const token = getSessionCookieFromHeader(request.headers.get("cookie"));
-    deleteSession(token);
+    await deleteSession(token);
     return NextResponse.json(
       { ok: true },
       {

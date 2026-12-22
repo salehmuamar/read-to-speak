@@ -276,7 +276,7 @@ async function synthesizeWithEdge(
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
-  const auth = requireAuthUser(request);
+  const auth = await requireAuthUser(request);
   if (auth.response) return auth.response;
   try {
     const body: unknown = await request.json();

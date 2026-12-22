@@ -7,22 +7,32 @@ function getAllBuiltinUnits(): UnitData[] {
   return [...BUILTIN_UNITS, ...EXTENDED_BUILTIN_UNITS];
 }
 
-export function getAllUnitsServer(): UnitData[] {
+export async function getAllUnitsServer(userId?: number): Promise<UnitData[]> {
   let custom: UnitData[] = [];
-  try {
-    custom = listCustomUnits();
-  } catch {
-    custom = [];
+  if (process.env.DATABASE_URL?.trim()) {
+    try {
+      custom = await listCustomUnits(userId !== undefined ? { userId } : undefined);
+    } catch {
+      custom = [];
+    }
   }
   return [...getAllBuiltinUnits(), ...custom];
 }
 
-export function getUnitsByLevelServer(level: CefrLevel): UnitData[] {
-  return getAllUnitsServer().filter((unit) => unit.level === level);
+export async function getUnitsByLevelServer(
+  level: CefrLevel,
+  userId?: number,
+): Promise<UnitData[]> {
+  const all = await getAllUnitsServer(userId);
+  return all.filter((unit) => unit.level === level);
 }
 
-export function getUnitByIdServer(unitId: string): UnitData | null {
-  return getAllUnitsServer().find((unit) => unit.id === unitId) ?? null;
+export async function getUnitByIdServer(
+  unitId: string,
+  userId?: number,
+): Promise<UnitData | null> {
+  const all = await getAllUnitsServer(userId);
+  return all.find((unit) => unit.id === unitId) ?? null;
 }
 
 export function getBuiltinUnitById(unitId: string): UnitData | null {

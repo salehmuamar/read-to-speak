@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import { getAllUnitsServer } from "@/data/curriculum";
 import { HomeClient } from "@/components/HomeClient";
 
-function HomeContent() {
-  const units = getAllUnitsServer();
+async function HomeContent() {
+  const units = await getAllUnitsServer();
   return <HomeClient units={units} />;
 }
 

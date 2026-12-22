@@ -1,4 +1,4 @@
-import { getDb } from "./client";
+import { ensureSchema } from "./client";
 import {
   generateSessionToken,
   hashPassword,
@@ -13,148 +13,138 @@ export interface PublicUser {
   createdAt: string;
 }
 
-function ensureAuthSchema(): void {
-  const db = getDb();
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS users (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
-      email TEXT NOT NULL UNIQUE,
-      password_hash TEXT NOT NULL,
-      salt TEXT NOT NULL,
-      created_at TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS sessions (
-      token TEXT PRIMARY KEY,
-      user_id INTEGER NOT NULL,
-      expires_at TEXT NOT NULL,
-      created_at TEXT NOT NULL,
-      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-    );
-  `);
+function toIso(value: unknown): string {
+  if (value instanceof Date) return value.toISOString();
+  if (typeof value === "string") return value;
+  return new Date().toISOString();
 }
 
-export function createUserAccount(input: {
+export async function createUserAccount(input: {
   name: string;
   email: string;
   password: string;
-}): { user: PublicUser; token: string } | { error: string } {
-  ensureAuthSchema();
-  const db = getDb();
+}): Promise<{ user: PublicUser; token: string } | { error: string }> {
+  const pool = await ensureSchema();
   const normalizedEmail = input.email.trim().toLowerCase();
 
-  const existing = db
-    .prepare(`SELECT id FROM users WHERE email = ?`)
-    .get(normalizedEmail) as { id: number } | undefined;
-
-  if (existing) {
+  const existing = await pool.query<{ id: number }>(
+    `SELECT id FROM users WHERE email = $1`,
+    [normalizedEmail],
+  );
+  if (existing.rows.length > 0) {
     return { error: "An account with this email already exists." };
   }
 
   const { hash, salt } = hashPassword(input.password);
-  const now = new Date().toISOString();
+  const trimmedName = input.name.trim();
 
-  const info = db
-    .prepare(
-      `INSERT INTO users (name, email, password_hash, salt, created_at)
-       VALUES (?, ?, ?, ?, ?)`,
-    )
-    .run(input.name.trim(), normalizedEmail, hash, salt, now);
+  const { rows } = await pool.query<{
+    id: number;
+    name: string;
+    email: string;
+    created_at: Date;
+  }>(
+    `INSERT INTO users (name, email, password_hash, salt, created_at)
+     VALUES ($1, $2, $3, $4, NOW())
+     RETURNING id, name, email, created_at`,
+    [trimmedName, normalizedEmail, hash, salt],
+  );
 
+  const row = rows[0];
   const user: PublicUser = {
-    id: Number(info.lastInsertRowid),
-    name: input.name.trim(),
-    email: normalizedEmail,
-    createdAt: now,
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    createdAt: toIso(row.created_at),
   };
 
-  const token = createSession(user.id);
+  await pool.query(
+    `INSERT INTO user_profile (user_id, current_level, locale, streak_days, total_sessions, updated_at)
+     VALUES ($1, 'B1', 'en', 1, 0, NOW())
+     ON CONFLICT (user_id) DO NOTHING`,
+    [user.id],
+  );
+
+  const token = await createSession(user.id);
   return { user, token };
 }
 
-export function loginUserAccount(input: {
+export async function loginUserAccount(input: {
   email: string;
   password: string;
-}): { user: PublicUser; token: string } | { error: string } {
-  ensureAuthSchema();
-  const db = getDb();
+}): Promise<{ user: PublicUser; token: string } | { error: string }> {
+  const pool = await ensureSchema();
   const normalizedEmail = input.email.trim().toLowerCase();
 
-  const row = db
-    .prepare(
-      `SELECT id, name, email, password_hash, salt, created_at
-       FROM users WHERE email = ?`,
-    )
-    .get(normalizedEmail) as
-    | {
-        id: number;
-        name: string;
-        email: string;
-        password_hash: string;
-        salt: string;
-        created_at: string;
-      }
-    | undefined;
+  const { rows } = await pool.query<{
+    id: number;
+    name: string;
+    email: string;
+    password_hash: string;
+    salt: string;
+    created_at: Date;
+  }>(
+    `SELECT id, name, email, password_hash, salt, created_at
+     FROM users WHERE email = $1`,
+    [normalizedEmail],
+  );
 
+  const row = rows[0];
   if (!row || !verifyPassword(input.password, row.password_hash, row.salt)) {
     return { error: "Invalid email or password." };
   }
 
-  const token = createSession(row.id);
+  const token = await createSession(row.id);
   return {
     user: {
       id: row.id,
       name: row.name,
       email: row.email,
-      createdAt: row.created_at,
+      createdAt: toIso(row.created_at),
     },
     token,
   };
 }
 
-export function createSession(userId: number): string {
-  ensureAuthSchema();
-  const db = getDb();
+export async function createSession(userId: number): Promise<string> {
+  const pool = await ensureSchema();
   const token = generateSessionToken();
-  const now = new Date();
-  const expires = new Date(
-    now.getTime() + SESSION_TTL_DAYS * 24 * 60 * 60 * 1000,
-  );
+  const expires = new Date(Date.now() + SESSION_TTL_DAYS * 24 * 60 * 60 * 1000);
 
-  db.prepare(
+  await pool.query(
     `INSERT INTO sessions (token, user_id, expires_at, created_at)
-     VALUES (?, ?, ?, ?)`,
-  ).run(token, userId, expires.toISOString(), now.toISOString());
+     VALUES ($1, $2, $3, NOW())`,
+    [token, userId, expires.toISOString()],
+  );
 
   return token;
 }
 
-export function getUserBySessionToken(token: string | null): PublicUser | null {
+export async function getUserBySessionToken(
+  token: string | null,
+): Promise<PublicUser | null> {
   if (!token) return null;
-  ensureAuthSchema();
-  const db = getDb();
+  const pool = await ensureSchema();
 
-  const row = db
-    .prepare(
-      `SELECT u.id, u.name, u.email, u.created_at, s.expires_at
-       FROM sessions s
-       JOIN users u ON u.id = s.user_id
-       WHERE s.token = ?`,
-    )
-    .get(token) as
-    | {
-        id: number;
-        name: string;
-        email: string;
-        created_at: string;
-        expires_at: string;
-      }
-    | undefined;
+  const { rows } = await pool.query<{
+    id: number;
+    name: string;
+    email: string;
+    created_at: Date;
+    expires_at: Date;
+  }>(
+    `SELECT u.id, u.name, u.email, u.created_at, s.expires_at
+     FROM sessions s
+     JOIN users u ON u.id = s.user_id
+     WHERE s.token = $1`,
+    [token],
+  );
 
+  const row = rows[0];
   if (!row) return null;
+
   if (new Date(row.expires_at).getTime() <= Date.now()) {
-    deleteSession(token);
+    await deleteSession(token);
     return null;
   }
 
@@ -162,40 +152,37 @@ export function getUserBySessionToken(token: string | null): PublicUser | null {
     id: row.id,
     name: row.name,
     email: row.email,
-    createdAt: row.created_at,
+    createdAt: toIso(row.created_at),
   };
 }
 
-export function deleteSession(token: string | null): void {
+export async function deleteSession(token: string | null): Promise<void> {
   if (!token) return;
-  ensureAuthSchema();
-  const db = getDb();
-  db.prepare(`DELETE FROM sessions WHERE token = ?`).run(token);
+  const pool = await ensureSchema();
+  await pool.query(`DELETE FROM sessions WHERE token = $1`, [token]);
 }
 
-export function getUserStats(userId: number): {
+export async function getUserStats(userId: number): Promise<{
   totalUsers: number;
   activatedWords: number;
   unitsStudied: number;
-} {
-  ensureAuthSchema();
-  const db = getDb();
-  const totalUsersRow = db
-    .prepare(`SELECT COUNT(*) as count FROM users`)
-    .get() as { count: number };
-  const activatedRow = db
-    .prepare(`SELECT COUNT(*) as count FROM word_tracking WHERE activated = 1`)
-    .get() as { count: number };
-  const unitsRow = db
-    .prepare(`SELECT COUNT(*) as count FROM unit_progress`)
-    .get() as { count: number };
-
-  // Keep userId referenced for future per-user partitioning reports
-  void userId;
+}> {
+  const pool = await ensureSchema();
+  const [totalRes, activatedRes, unitsRes] = await Promise.all([
+    pool.query<{ count: string }>(`SELECT COUNT(*)::text AS count FROM users`),
+    pool.query<{ count: string }>(
+      `SELECT COUNT(*)::text AS count FROM word_tracking WHERE user_id = $1 AND activated = TRUE`,
+      [userId],
+    ),
+    pool.query<{ count: string }>(
+      `SELECT COUNT(*)::text AS count FROM unit_progress WHERE user_id = $1`,
+      [userId],
+    ),
+  ]);
 
   return {
-    totalUsers: totalUsersRow.count,
-    activatedWords: activatedRow.count,
-    unitsStudied: unitsRow.count,
+    totalUsers: Number(totalRes.rows[0]?.count ?? 0),
+    activatedWords: Number(activatedRes.rows[0]?.count ?? 0),
+    unitsStudied: Number(unitsRes.rows[0]?.count ?? 0),
   };
 }

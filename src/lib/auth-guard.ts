@@ -2,11 +2,13 @@ import { NextResponse } from "next/server";
 import { getUserBySessionToken, type PublicUser } from "@/db/auth";
 import { getSessionCookieFromHeader } from "@/lib/auth";
 
-export function requireAuthUser(
+export async function requireAuthUser(
   request: Request,
-): { user: PublicUser; response?: never } | { user?: never; response: NextResponse } {
+): Promise<
+  { user: PublicUser; response?: never } | { user?: never; response: NextResponse }
+> {
   const token = getSessionCookieFromHeader(request.headers.get("cookie"));
-  const user = getUserBySessionToken(token);
+  const user = await getUserBySessionToken(token);
 
   if (!user) {
     return {

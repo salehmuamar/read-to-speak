@@ -10,10 +10,10 @@ const PatchProfileSchema = z.object({
 });
 
 export async function GET(request: Request): Promise<NextResponse> {
-  const auth = requireAuthUser(request);
+  const auth = await requireAuthUser(request);
   if (auth.response) return auth.response;
   try {
-    const profile = getUserProfile();
+    const profile = await getUserProfile(auth.user.id);
     return NextResponse.json({ profile });
   } catch {
     return NextResponse.json(
@@ -24,7 +24,7 @@ export async function GET(request: Request): Promise<NextResponse> {
 }
 
 export async function PATCH(request: Request): Promise<NextResponse> {
-  const auth = requireAuthUser(request);
+  const auth = await requireAuthUser(request);
   if (auth.response) return auth.response;
   try {
     const body: unknown = await request.json();
@@ -35,7 +35,7 @@ export async function PATCH(request: Request): Promise<NextResponse> {
         { status: 400 },
       );
     }
-    const profile = updateUserProfile(parsed.data);
+    const profile = await updateUserProfile(auth.user.id, parsed.data);
     return NextResponse.json({ profile });
   } catch {
     return NextResponse.json(

@@ -28,12 +28,12 @@ export async function GET(
   request: Request,
   context: { params: Promise<{ unitId: string }> },
 ): Promise<NextResponse> {
-  const auth = requireAuthUser(request);
+  const auth = await requireAuthUser(request);
   if (auth.response) return auth.response;
   try {
     const { unitId } = await context.params;
-    const progress = getUnitProgress(unitId);
-    const wordTracking = getWordTracking(unitId);
+    const progress = await getUnitProgress(auth.user.id, unitId);
+    const wordTracking = await getWordTracking(auth.user.id, unitId);
     return NextResponse.json({ progress, wordTracking });
   } catch {
     return NextResponse.json(
@@ -47,7 +47,7 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ unitId: string }> },
 ): Promise<NextResponse> {
-  const auth = requireAuthUser(request);
+  const auth = await requireAuthUser(request);
   if (auth.response) return auth.response;
   try {
     const { unitId } = await context.params;
@@ -63,18 +63,18 @@ export async function PATCH(
     const { wordUpdate, ...unitPatch } = parsed.data;
     const progress =
       Object.keys(unitPatch).length > 0
-        ? upsertUnitProgress(unitId, unitPatch)
-        : getUnitProgress(unitId);
+        ? await upsertUnitProgress(auth.user.id, unitId, unitPatch)
+        : await getUnitProgress(auth.user.id, unitId);
 
     if (wordUpdate) {
-      upsertWordTracking(unitId, wordUpdate.wordId, {
+      await upsertWordTracking(auth.user.id, unitId, wordUpdate.wordId, {
         usesCount: wordUpdate.usesCount,
         increment: wordUpdate.increment,
         exampleUsed: wordUpdate.exampleUsed,
       });
     }
 
-    const wordTracking = getWordTracking(unitId);
+    const wordTracking = await getWordTracking(auth.user.id, unitId);
     return NextResponse.json({ progress, wordTracking });
   } catch {
     return NextResponse.json(

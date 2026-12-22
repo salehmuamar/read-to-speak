@@ -17,7 +17,7 @@ const PostAiSchema = z.object({
 });
 
 export async function GET(request: Request): Promise<NextResponse> {
-  const auth = requireAuthUser(request);
+  const auth = await requireAuthUser(request);
   if (auth.response) return auth.response;
   try {
     const { searchParams } = new URL(request.url);
@@ -28,7 +28,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         { status: 400 },
       );
     }
-    const messages = getAiMessages(unitId);
+    const messages = await getAiMessages(auth.user.id, unitId);
     return NextResponse.json({ messages });
   } catch {
     return NextResponse.json(
@@ -39,7 +39,7 @@ export async function GET(request: Request): Promise<NextResponse> {
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
-  const auth = requireAuthUser(request);
+  const auth = await requireAuthUser(request);
   if (auth.response) return auth.response;
   try {
     const body: unknown = await request.json();
@@ -51,12 +51,12 @@ export async function POST(request: Request): Promise<NextResponse> {
       );
     }
 
-    const unit = getUnitByIdServer(parsed.data.unitId);
+    const unit = await getUnitByIdServer(parsed.data.unitId, auth.user.id);
     if (!unit) {
       return NextResponse.json({ error: "Unit not found." }, { status: 404 });
     }
 
-    const userMsg = appendAiMessage({
+    const userMsg = await appendAiMessage(auth.user.id, {
       unitId: unit.id,
       role: "user",
       content: parsed.data.message,
@@ -70,14 +70,14 @@ export async function POST(request: Request): Promise<NextResponse> {
         (v) => v.word.toLowerCase() === wordText.toLowerCase(),
       );
       if (vocab) {
-        upsertWordTracking(unit.id, vocab.id, {
+        await upsertWordTracking(auth.user.id, unit.id, vocab.id, {
           increment: true,
           exampleUsed: parsed.data.message.slice(0, 180),
         });
       }
     }
 
-    const assistantMsg = appendAiMessage({
+    const assistantMsg = await appendAiMessage(auth.user.id, {
       unitId: unit.id,
       role: "assistant",
       content: coachResult.naturalReply,
@@ -86,7 +86,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       detectedWords: coachResult.detectedWords,
     });
 
-    const wordTracking = getWordTracking(unit.id);
+    const wordTracking = await getWordTracking(auth.user.id, unit.id);
     return NextResponse.json({
       userMessage: userMsg,
       assistantMessage: assistantMsg,
@@ -102,7 +102,7 @@ export async function POST(request: Request): Promise<NextResponse> {
 }
 
 export async function DELETE(request: Request): Promise<NextResponse> {
-  const auth = requireAuthUser(request);
+  const auth = await requireAuthUser(request);
   if (auth.response) return auth.response;
   try {
     const { searchParams } = new URL(request.url);
@@ -113,7 +113,7 @@ export async function DELETE(request: Request): Promise<NextResponse> {
         { status: 400 },
       );
     }
-    clearAiMessages(unitId);
+    await clearAiMessages(auth.user.id, unitId);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json(

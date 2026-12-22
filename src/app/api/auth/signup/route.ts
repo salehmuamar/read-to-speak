@@ -20,7 +20,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       );
     }
 
-    const result = createUserAccount(parsed.data);
+    const result = await createUserAccount(parsed.data);
     if ("error" in result) {
       return NextResponse.json({ error: result.error }, { status: 409 });
     }

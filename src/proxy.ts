@@ -4,7 +4,7 @@ import { SESSION_COOKIE_NAME } from "@/lib/auth";
 
 const PUBLIC_PATHS = new Set(["/account", "/icon.svg", "/favicon.ico"]);
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (
@@ -16,7 +16,12 @@ export function proxy(request: NextRequest) {
   }
 
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value ?? null;
-  const user = getUserBySessionToken(token);
+  let user = null;
+  try {
+    user = await getUserBySessionToken(token);
+  } catch {
+    user = null;
+  }
 
   if (!user) {
     const loginUrl = new URL("/account", request.url);

@@ -10,10 +10,10 @@ const GenerateUnitSchema = z.object({
 });
 
 export async function GET(request: Request): Promise<NextResponse> {
-  const auth = requireAuthUser(request);
+  const auth = await requireAuthUser(request);
   if (auth.response) return auth.response;
   try {
-    const units = listCustomUnits();
+    const units = await listCustomUnits({ userId: auth.user.id });
     return NextResponse.json({ units });
   } catch {
     return NextResponse.json(
@@ -24,7 +24,7 @@ export async function GET(request: Request): Promise<NextResponse> {
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
-  const auth = requireAuthUser(request);
+  const auth = await requireAuthUser(request);
   if (auth.response) return auth.response;
   try {
     const body: unknown = await request.json();
@@ -37,7 +37,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
 
     const result = await generateCustomUnit(parsed.data.level, parsed.data.topic);
-    saveCustomUnit(result.unit);
+    await saveCustomUnit(auth.user.id, result.unit);
     return NextResponse.json({ unit: result.unit, mode: result.mode });
   } catch {
     return NextResponse.json(

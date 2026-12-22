@@ -10,13 +10,13 @@ async function UnitPageInner({
 }) {
   const { unitId } = await params;
   const decodedId = decodeURIComponent(unitId);
-  const unit = getUnitByIdServer(decodedId);
+  const unit = await getUnitByIdServer(decodedId);
 
   if (!unit) {
     notFound();
   }
 
-  const siblingUnits = getUnitsByLevelServer(unit.level);
+  const siblingUnits = await getUnitsByLevelServer(unit.level);
   return <UnitWorkspace unit={unit} siblingUnits={siblingUnits} />;
 }
 

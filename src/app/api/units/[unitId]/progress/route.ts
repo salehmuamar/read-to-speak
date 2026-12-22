@@ -6,6 +6,7 @@ import {
   upsertUnitProgress,
   upsertWordTracking,
 } from "@/db/client";
+import { requireAuthUser } from "@/lib/auth-guard";
 
 const PatchProgressSchema = z.object({
   listenDelta: z.number().int().min(0).max(5).optional(),
@@ -24,9 +25,11 @@ const PatchProgressSchema = z.object({
 });
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ unitId: string }> },
 ): Promise<NextResponse> {
+  const auth = requireAuthUser(request);
+  if (auth.response) return auth.response;
   try {
     const { unitId } = await context.params;
     const progress = getUnitProgress(unitId);
@@ -44,6 +47,8 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ unitId: string }> },
 ): Promise<NextResponse> {
+  const auth = requireAuthUser(request);
+  if (auth.response) return auth.response;
   try {
     const { unitId } = await context.params;
     const body: unknown = await request.json();

@@ -9,6 +9,7 @@ import {
 } from "@/db/client";
 import { getUnitByIdServer } from "@/data/curriculum";
 import { runAiStudyPartner } from "@/lib/ai-coach";
+import { requireAuthUser } from "@/lib/auth-guard";
 
 const PostAiSchema = z.object({
   unitId: z.string().min(1).max(120),
@@ -16,6 +17,8 @@ const PostAiSchema = z.object({
 });
 
 export async function GET(request: Request): Promise<NextResponse> {
+  const auth = requireAuthUser(request);
+  if (auth.response) return auth.response;
   try {
     const { searchParams } = new URL(request.url);
     const unitId = searchParams.get("unitId")?.trim();
@@ -36,6 +39,8 @@ export async function GET(request: Request): Promise<NextResponse> {
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
+  const auth = requireAuthUser(request);
+  if (auth.response) return auth.response;
   try {
     const body: unknown = await request.json();
     const parsed = PostAiSchema.safeParse(body);
@@ -97,6 +102,8 @@ export async function POST(request: Request): Promise<NextResponse> {
 }
 
 export async function DELETE(request: Request): Promise<NextResponse> {
+  const auth = requireAuthUser(request);
+  if (auth.response) return auth.response;
   try {
     const { searchParams } = new URL(request.url);
     const unitId = searchParams.get("unitId")?.trim();

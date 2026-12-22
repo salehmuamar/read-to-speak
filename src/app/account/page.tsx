@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, LogOut, UserCircle2 } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowRight, CheckCircle2, Lock, LogOut, UserCircle2 } from "lucide-react";
 import { useLocale } from "@/components/LocaleProvider";
 
 interface PublicUser {
@@ -18,8 +19,18 @@ interface UserStats {
   unitsStudied: number;
 }
 
-export default function AccountPage() {
+function safeNextPath(raw: string | null): string {
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/account")) {
+    return "/";
+  }
+  return raw;
+}
+
+function AccountContent() {
   const { locale } = useLocale();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextPath = safeNextPath(searchParams.get("next"));
   const [user, setUser] = useState<PublicUser | null>(null);
   const [stats, setStats] = useState<UserStats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -75,11 +86,9 @@ export default function AccountPage() {
       setEmail("");
       setPassword("");
 
-      const meRes = await fetch("/api/auth/me");
-      if (meRes.ok) {
-        const meData = (await meRes.json()) as { stats?: UserStats | null };
-        setStats(meData.stats ?? null);
-      }
+      router.push(nextPath);
+      router.refresh();
+      return;
     } catch {
       setError("Network error. Please try again.");
     } finally {
@@ -185,13 +194,17 @@ export default function AccountPage() {
   return (
     <div className="mx-auto max-w-md space-y-6">
       <div className="text-center">
+        <span className="mx-auto mb-3 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
+          <Lock className="h-3.5 w-3.5" />
+          <span>{locale === "ar" ? "الدخول يتطلب حساباً" : "Account Required"}</span>
+        </span>
         <h1 className="font-serif text-3xl font-semibold text-stone-900">
           {locale === "ar" ? "حسابك الشخصي" : "Your Account"}
         </h1>
         <p className="mt-1 text-sm text-stone-600">
           {locale === "ar"
-            ? "أنشئ حساباً لحفظ جلساتك ومتابعة تقدّمك (اختياري — المنصة مفتوحة للجميع)."
-            : "Create an account or sign in to manage your learning profile."}
+            ? "أنشئ حساباً مجانياً أو سجّل الدخول للوصول إلى منصة Read to Speak."
+            : "Create an account or sign in to access Read to Speak."}
         </p>
       </div>
 
@@ -303,5 +316,19 @@ export default function AccountPage() {
         </form>
       </div>
     </div>
+  );
+}
+
+export default function AccountPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="py-12 text-center text-sm text-stone-500">
+          Loading account...
+        </div>
+      }
+    >
+      <AccountContent />
+    </Suspense>
   );
 }

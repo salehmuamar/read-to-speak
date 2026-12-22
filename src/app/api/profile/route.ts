@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getUserProfile, updateUserProfile } from "@/db/client";
+import { requireAuthUser } from "@/lib/auth-guard";
 
 const PatchProfileSchema = z.object({
   currentLevel: z.enum(["A2", "B1", "B1+", "B2", "B2+", "C1"]).optional(),
@@ -8,7 +9,9 @@ const PatchProfileSchema = z.object({
   incrementSessions: z.boolean().optional(),
 });
 
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
+  const auth = requireAuthUser(request);
+  if (auth.response) return auth.response;
   try {
     const profile = getUserProfile();
     return NextResponse.json({ profile });
@@ -21,6 +24,8 @@ export async function GET(): Promise<NextResponse> {
 }
 
 export async function PATCH(request: Request): Promise<NextResponse> {
+  const auth = requireAuthUser(request);
+  if (auth.response) return auth.response;
   try {
     const body: unknown = await request.json();
     const parsed = PatchProfileSchema.safeParse(body);

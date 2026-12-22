@@ -2,13 +2,16 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { listCustomUnits, saveCustomUnit } from "@/db/client";
 import { generateCustomUnit } from "@/lib/ai-coach";
+import { requireAuthUser } from "@/lib/auth-guard";
 
 const GenerateUnitSchema = z.object({
   level: z.enum(["A2", "B1", "B1+", "B2", "B2+", "C1"]),
   topic: z.string().trim().min(2).max(80),
 });
 
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
+  const auth = requireAuthUser(request);
+  if (auth.response) return auth.response;
   try {
     const units = listCustomUnits();
     return NextResponse.json({ units });
@@ -21,6 +24,8 @@ export async function GET(): Promise<NextResponse> {
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
+  const auth = requireAuthUser(request);
+  if (auth.response) return auth.response;
   try {
     const body: unknown = await request.json();
     const parsed = GenerateUnitSchema.safeParse(body);

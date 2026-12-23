@@ -89,6 +89,15 @@ export function HomeClient({ units }: HomeClientProps) {
             <span>{t.heroEyebrow}</span>
           </div>
 
+          <p
+            dir="rtl"
+            className="rounded-2xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-sm font-semibold leading-relaxed text-amber-950"
+          >
+            {locale === "ar"
+              ? "للطلاب والمهنيين العرب الذين يفهمون الإنجليزية ويصعب عليهم التحدّث: حوّل قراءتك واستماعك إلى كلام واثق خلال 45 دقيقة يومياً."
+              : "For Arabic-speaking learners who understand English but hesitate to speak: turn reading & listening into confident speech in 45 min/day."}
+          </p>
+
           <h1 className="font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-stone-900 sm:text-5xl lg:text-6xl">
             {t.heroTitle}{" "}
             <span className="italic text-amber-700">{t.heroAccent}</span>
@@ -103,7 +112,9 @@ export function HomeClient({ units }: HomeClientProps) {
               href="/learn/B1/b1-unit-01"
               className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-stone-800"
             >
-              <span>{t.ctaStart}</span>
+              <span>
+                {locale === "ar" ? "جرّب درساً كاملاً مجاناً (B1)" : "Try Free Sample Lesson (B1)"}
+              </span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
@@ -519,6 +530,123 @@ export function HomeClient({ units }: HomeClientProps) {
           <div className="px-4 py-3.5 text-sky-300">{t.formulaInput}</div>
           <div className="px-4 py-3.5 text-emerald-300">{t.formulaOutput}</div>
           <div className="px-4 py-3.5 text-amber-300">{t.formulaReview}</div>
+        </div>
+      </section>
+
+      {/* Clear A2 -> C1 Progression Comparison */}
+      <section className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="font-serif text-2xl font-semibold text-stone-900 sm:text-3xl">
+              {locale === "ar"
+                ? "كيف تختلف التجربة من مستوى لآخر (A2 → C1)؟"
+                : "How Does the Experience Change from A2 to C1?"}
+            </h2>
+            <p className="mt-1 text-sm text-stone-600">
+              {locale === "ar"
+                ? "مقارنة سريعة تساعدك تعرف نقطة البداية الأنسب لك ونتيجة كل مرحلة."
+                : "A quick roadmap showing text difficulty, vocabulary load, and speaking outcome per tier."}
+            </p>
+          </div>
+          <Link
+            href="/placement-test"
+            className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-900 ring-1 ring-amber-200 hover:bg-amber-100"
+          >
+            <Target className="h-3.5 w-3.5" />
+            <span>
+              {locale === "ar" ? "مش متأكد من مستواك؟ اختبره مجاناً" : "Unsure? Take Free Placement Test"}
+            </span>
+          </Link>
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              lvl: "A2" as CefrLevel,
+              badge: "bg-emerald-50 text-emerald-900 ring-emerald-200",
+              arTitle: "الأساسيات اليومية",
+              enTitle: "Daily Foundations",
+              arLoad: "20 كلمة/وحدة · قصص قصيرة ومباشرة",
+              enLoad: "20 words/unit · short everyday stories",
+              arOut: "تقديم نفسك، روتينك، مواقف السفر والتسوّق بثقة.",
+              enOut: "Handle introductions, routines, travel & shopping smoothly.",
+            },
+            {
+              lvl: "B1" as CefrLevel,
+              badge: "bg-amber-50 text-amber-900 ring-amber-200",
+              arTitle: "النواة العملية (نقطة البدء الأشهر)",
+              enTitle: "Core Fluency (Popular Start)",
+              arLoad: "15 كلمة/وحدة · مواقف حياة وعمل",
+              enLoad: "15 words/unit · real-life & work contexts",
+              arOut: "سرد التجارب وإبداء الرأي وربط الأفكار بجمل طبيعية.",
+              enOut: "Share stories, explain opinions & connect ideas naturally.",
+            },
+            {
+              lvl: "B1+" as CefrLevel,
+              badge: "bg-orange-50 text-orange-900 ring-orange-200",
+              arTitle: "جسر الطلاقة",
+              enTitle: "Fluency Bridge",
+              arLoad: "15 كلمة/وحدة · نصوص أطول وسرعة أعلى",
+              enLoad: "15 words/unit · longer passages & faster flow",
+              arOut: "الانتقال من جمل بسيطة إلى حوارات متماسكة ومقنعة.",
+              enOut: "Move from simple sentences to cohesive discussions.",
+            },
+            {
+              lvl: "B2" as CefrLevel,
+              badge: "bg-sky-50 text-sky-900 ring-sky-200",
+              arTitle: "الإتقان المهني",
+              enTitle: "Professional Communication",
+              arLoad: "15 كلمة/وحدة · مقالات عمل ومناقشات",
+              enLoad: "15 words/unit · workplace & opinion articles",
+              arOut: "إدارة الاجتماعات والمقابلات وتقديم الحجج بوضوح.",
+              enOut: "Lead meetings, interviews & structured arguments clearly.",
+            },
+            {
+              lvl: "B2+" as CefrLevel,
+              badge: "bg-indigo-50 text-indigo-900 ring-indigo-200",
+              arTitle: "ما قبل المتقدّم",
+              enTitle: "Upper-Advanced Bridge",
+              arLoad: "15 كلمة/وحدة · تعابير دقيقة ونبرات أسلوبية",
+              enLoad: "15 words/unit · nuanced idioms & tone control",
+              arOut: "التعبير بدقة عالية في المواقف الحساسة والتفاوض.",
+              enOut: "Express subtle tone, negotiation & complex reasoning.",
+            },
+            {
+              lvl: "C1" as CefrLevel,
+              badge: "bg-rose-50 text-rose-900 ring-rose-200",
+              arTitle: "الطلاقة الكاملة",
+              enTitle: "Executive Mastery",
+              arLoad: "15 كلمة/وحدة · نصوص فكرية وبلاغية متقدمة",
+              enLoad: "15 words/unit · analytical & rhetorical texts",
+              arOut: "تحدّث عفوي ومؤثّر بأسلوب يقارب الناطقين الأصليين.",
+              enOut: "Speak spontaneously with precision and near-native flow.",
+            },
+          ].map((row) => (
+            <button
+              key={row.lvl}
+              type="button"
+              onClick={() => {
+                setSelectedLevel(row.lvl);
+                window.scrollTo({ top: 520, behavior: "smooth" });
+              }}
+              className="flex flex-col items-start gap-2 rounded-2xl border border-stone-200 bg-[#faf8f4] p-4 text-start transition hover:border-stone-400 hover:bg-white hover:shadow-xs"
+            >
+              <div className="flex w-full items-center justify-between gap-2">
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ring-1 ${row.badge}`}>
+                  {row.lvl}
+                </span>
+                <span className="text-[11px] font-medium text-stone-500">
+                  {locale === "ar" ? row.arLoad : row.enLoad}
+                </span>
+              </div>
+              <div className="text-sm font-bold text-stone-900">
+                {locale === "ar" ? row.arTitle : row.enTitle}
+              </div>
+              <p className="text-xs leading-relaxed text-stone-600">
+                {locale === "ar" ? row.arOut : row.enOut}
+              </p>
+            </button>
+          ))}
         </div>
       </section>
     </div>

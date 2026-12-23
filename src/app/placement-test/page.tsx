@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
+import { ArrowRight, CheckCircle2, Lock, RotateCcw } from "lucide-react";
 import { PLACEMENT_QUESTIONS } from "@/data/curriculum/placement";
 import { getLevelInfo } from "@/data/curriculum/levels";
 import { scorePlacementTest, type PlacementResult } from "@/lib/learning-logic";
@@ -14,6 +14,18 @@ export default function PlacementTestPage() {
     PLACEMENT_QUESTIONS.map(() => -1),
   );
   const [result, setResult] = useState<PlacementResult | null>(null);
+  const [isSignedIn, setIsSignedIn] = useState<boolean>(false);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { user?: { id: number } | null } | null) => {
+        setIsSignedIn(Boolean(data?.user));
+      })
+      .catch(() => {
+        setIsSignedIn(false);
+      });
+  }, []);
 
   const allAnswered = answers.every((a) => a >= 0);
 
@@ -23,13 +35,15 @@ export default function PlacementTestPage() {
       PLACEMENT_QUESTIONS.map((q) => q.correctIndex),
     );
     setResult(scored);
-    fetch("/api/profile", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ currentLevel: scored.recommendedLevel }),
-    }).catch(() => {
-      // Non-fatal preference update
-    });
+    if (isSignedIn) {
+      fetch("/api/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentLevel: scored.recommendedLevel }),
+      }).catch(() => {
+        // Non-fatal preference update
+      });
+    }
   };
 
   const handleReset = () => {
@@ -69,20 +83,51 @@ export default function PlacementTestPage() {
             {locale === "ar" ? result.arabicSummary : result.summary}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link
-              href={`/learn/${encodeURIComponent(recommendedInfo.id)}/${encodeURIComponent(recommendedInfo.previewUnitId)}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
-            >
-              <span>Start {recommendedInfo.id} Unit Now</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            {isSignedIn ? (
+              <Link
+                href={`/learn/${encodeURIComponent(recommendedInfo.id)}/${encodeURIComponent(recommendedInfo.previewUnitId)}`}
+                className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
+              >
+                <span>
+                  {locale === "ar"
+                    ? `ابدأ مستوى ${recommendedInfo.id} الآن`
+                    : `Start ${recommendedInfo.id} Unit Now`}
+                </span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href={`/account?next=${encodeURIComponent(`/learn/${recommendedInfo.id}/${recommendedInfo.previewUnitId}`)}`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
+                >
+                  <Lock className="h-4 w-4 text-amber-300" />
+                  <span>
+                    {locale === "ar"
+                      ? `أنشئ حساباً مجانياً لحفظ مستوى ${recommendedInfo.id} وفتح الـ 36 وحدة`
+                      : `Create Free Account to Save ${recommendedInfo.id} & Unlock All 36 Units`}
+                  </span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/learn/B1/b1-unit-01"
+                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-600 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-900 hover:bg-emerald-100"
+                >
+                  <span>
+                    {locale === "ar"
+                      ? "جرّب الدرس التجريبي المجاني (B1)"
+                      : "Try Free Sample Lesson (B1)"}
+                  </span>
+                </Link>
+              </>
+            )}
             <button
               type="button"
               onClick={handleReset}
               className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-50"
             >
               <RotateCcw className="h-4 w-4" />
-              <span>Retake Test</span>
+              <span>{locale === "ar" ? "إعادة الاختبار" : "Retake Test"}</span>
             </button>
           </div>
         </section>

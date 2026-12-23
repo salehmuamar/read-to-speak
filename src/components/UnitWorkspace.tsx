@@ -56,11 +56,18 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
   } | null>(null);
   const [timerRunning, setTimerRunning] = useState<boolean>(true);
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
+  const [isGuestPreview, setIsGuestPreview] = useState<boolean>(false);
 
   useEffect(() => {
     let active = true;
     fetch(`/api/units/${encodeURIComponent(unit.id)}/progress`)
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (res.status === 401 && active) {
+          setIsGuestPreview(true);
+          return null;
+        }
+        return res.ok ? res.json() : null;
+      })
       .then(
         (
           data: {
@@ -164,6 +171,19 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
 
   return (
     <div className="space-y-6">
+      {isGuestPreview && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-950 print:hidden">
+          <span>
+            ✨ Free Sample Preview — Explore this full B1 lesson. Create a free account to save your progress and unlock all 36 units, Grammar Library & AI Unit Generator.
+          </span>
+          <Link
+            href={`/account?next=${encodeURIComponent(`/learn/${unit.level}/${unit.id}`)}`}
+            className="rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800"
+          >
+            Create Free Account
+          </Link>
+        </div>
+      )}
       <PrintUnitSheet
         unit={unit}
         tracking={tracking}

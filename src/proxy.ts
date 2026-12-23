@@ -2,7 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { getUserBySessionToken } from "@/db/auth";
 import { SESSION_COOKIE_NAME } from "@/lib/auth";
 
-const PUBLIC_PATHS = new Set(["/account", "/icon.svg", "/favicon.ico"]);
+// Public discovery routes so visitors can see value, take the placement test,
+// and try one complete sample lesson before creating an account.
+const PUBLIC_PATHS = new Set([
+  "/",
+  "/method",
+  "/placement-test",
+  "/learn/B1/b1-unit-01",
+  "/account",
+  "/icon.svg",
+  "/favicon.ico",
+]);
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -25,9 +35,7 @@ export async function proxy(request: NextRequest) {
 
   if (!user) {
     const loginUrl = new URL("/account", request.url);
-    if (pathname !== "/") {
-      loginUrl.searchParams.set("next", pathname);
-    }
+    loginUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(loginUrl);
   }
 

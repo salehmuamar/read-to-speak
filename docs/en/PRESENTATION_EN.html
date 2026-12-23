@@ -439,7 +439,7 @@
             <p>Each word includes part of speech, contextual meaning, example, Arabic hint, and 4 independent audio buttons: <strong>Word · All · Meaning · Example</strong>.</p>
           </div>
           <div class="card emerald">
-            <h3>Persistent Word Tracking Grid (SQLite)</h3>
+            <h3>Persistent Word Tracking Grid (PostgreSQL 18)</h3>
             <p>5 interactive checkboxes per word, an editable <strong>Example I used it</strong> note column, status filters (<em>All / In Progress / Activated</em>), and live unit progress meter.</p>
           </div>
         </div>
@@ -464,7 +464,7 @@
             <ul>
               <li>Supports <strong>Gemini API</strong> &amp; <strong>OpenAI API</strong> with an instant zero-key <strong>Local Coach Mode</strong>.</li>
               <li>4 quick starter prompts plus voice input &amp; spoken replies.</li>
-              <li>Returns grammar corrections, native-sounding upgrades, and <strong>auto-credits detected target words</strong> in SQLite.</li>
+              <li>Returns grammar corrections, native-sounding upgrades, and <strong>auto-credits detected target words</strong> in PostgreSQL 18.</li>
             </ul>
           </div>
           <div class="card amber">
@@ -472,7 +472,7 @@
             <ul>
               <li>Enter any topic and target CEFR level (A2–C1).</li>
               <li>Generates a complete unit (passage, grammar focus, vocabulary, 4 prompts).</li>
-              <li>Persists directly to SQLite and opens in the full interactive workspace.</li>
+              <li>Persists directly to PostgreSQL 18 and opens in the full interactive workspace.</li>
             </ul>
           </div>
         </div>
@@ -492,7 +492,7 @@
           </div>
           <div class="card">
             <h3>Backend &amp; Storage</h3>
-            <p>Route Handlers + <strong>Zod</strong><br/>SQLite (<strong>better-sqlite3</strong>, WAL)<br/>Parameterized SQL Queries</p>
+            <p>Route Handlers + <strong>Zod</strong><br/>PostgreSQL 18 (<strong>pg (node-postgres)</strong>, WAL)<br/>Parameterized SQL Queries</p>
           </div>
           <div class="card">
             <h3>Audio &amp; QA</h3>
@@ -515,7 +515,7 @@
           <div class="card amber"><div class="metric">100%</div><p>Word Sync Match<br/>142 / 142 Words</p></div>
         </div>
         <div class="card" style="margin-top:16px;">
-          <p><strong>Automated coverage:</strong> 5-use activation clamping, inflection-aware target word detection, LCS diff + typo tolerance, curriculum integrity across all 36 units &amp; 18 grammar lessons, and live SQLite persistence checks.</p>
+          <p><strong>Automated coverage:</strong> 5-use activation clamping, inflection-aware target word detection, LCS diff + typo tolerance, curriculum integrity across all 36 units &amp; 18 grammar lessons, and live PostgreSQL 18 persistence checks.</p>
         </div>
       </div>
       <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>11 / 12</span></div>

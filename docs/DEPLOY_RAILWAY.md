@@ -31,7 +31,7 @@ git push -u origin main
 
 ---
 
-## الخطوة 3: إضافة Persistent Volume (مهم جداً لحفظ SQLite وكاش الصوت!)
+## الخطوة 3: إضافة Persistent Volume (مهم جداً لحفظ PostgreSQL 18 وكاش الصوت!)
 1. داخل الخدمة في Railway، افتح تبويب **Volumes** → **Add Volume**.
 2. اكتب مسار الربط (Mount Path):
    ```

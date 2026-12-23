@@ -451,7 +451,7 @@
             <p>كل كلمة تحتوي على النوع، المعنى في السياق، مثال، تلميح عربي، و4 أزرار نطق مستقلة: <strong class="ltr">Word · All · Meaning · Example</strong>.</p>
           </div>
           <div class="card emerald">
-            <h3>شبكة التتبع الدائمة (SQLite)</h3>
+            <h3>شبكة التتبع الدائمة (PostgreSQL 18)</h3>
             <p>5 مربعات تفاعلية لكل كلمة + عمود <strong>Example I used it</strong> لحفظ جملتك الخاصة + تصفية (<span class="ltr">All / In Progress / Activated</span>).</p>
           </div>
         </div>
@@ -476,7 +476,7 @@
             <ul>
               <li>يدعم <span class="ltr">Gemini API</span> و<span class="ltr">OpenAI API</span> مع <strong>Local Coach Mode</strong> يعمل فوراً بدون مفتاح.</li>
               <li>4 أوامر بداية جاهزة + وضع محادثة صوتية.</li>
-              <li>يعرض: <strong>تصحيح القواعد</strong> + <strong>صياغة أكثر طبيعية</strong> + <strong>احتساب تلقائي للكلمات</strong> في SQLite.</li>
+              <li>يعرض: <strong>تصحيح القواعد</strong> + <strong>صياغة أكثر طبيعية</strong> + <strong>احتساب تلقائي للكلمات</strong> في PostgreSQL 18.</li>
             </ul>
           </div>
           <div class="card amber">
@@ -504,7 +504,7 @@
           </div>
           <div class="card">
             <h3>Backend &amp; Data</h3>
-            <p class="ltr">Route Handlers + <strong>Zod</strong><br/>SQLite (<strong>better-sqlite3</strong>, WAL)<br/>Prepared Parameterized Queries</p>
+            <p class="ltr">Route Handlers + <strong>Zod</strong><br/>PostgreSQL 18 (<strong>pg (node-postgres)</strong>, WAL)<br/>Prepared Parameterized Queries</p>
           </div>
           <div class="card">
             <h3>Audio &amp; Testing</h3>
@@ -527,7 +527,7 @@
           <div class="card amber"><div class="metric">100%</div><p>تطابق المزامنة<br/><span class="ltr">142/142 words</span></p></div>
         </div>
         <div class="card" style="margin-top:16px;">
-          <p><strong>تشمل الاختبارات:</strong> منطق التفعيل (`0..5`)، كشف الكلمات وتصريفاتها، دقة `LCS Diff` والأخطاء الإملائية في `Listen & Type`، سلامة جميع الوحدات الـ 36 وروابط القواعد الـ 18، وحفظ البيانات الفعلي في SQLite.</p>
+          <p><strong>تشمل الاختبارات:</strong> منطق التفعيل (`0..5`)، كشف الكلمات وتصريفاتها، دقة `LCS Diff` والأخطاء الإملائية في `Listen & Type`، سلامة جميع الوحدات الـ 36 وروابط القواعد الـ 18، وحفظ البيانات الفعلي في PostgreSQL 18.</p>
         </div>
       </div>
       <div class="slide-footer"><span>Read to Speak · Saleh Muamar</span><span>11 / 12</span></div>

@@ -29,10 +29,10 @@
    > "We built a dedicated **Listen & Type** tab offering both **Dictation** (sentence-by-sentence) and **Dictogloss** (meaning reconstruction), powered by an **LCS Word Diff** and **Levenshtein** typo detector."
 
 8. **Slides 8–9 (Tracking & AI):**
-   > "Every word uses a 5-checkbox tracking grid backed by **SQLite**, and our **AI Study Partner** corrects grammar, suggests native phrasing, and automatically credits used target words."
+   > "Every word uses a 5-checkbox tracking grid backed by **PostgreSQL 18**, and our **AI Study Partner** corrects grammar, suggests native phrasing, and automatically credits used target words."
 
 9. **Slides 10–12 (Stack, Verification & Closing):**
-   > "The app is built with **Next.js 16**, **strict TypeScript**, **Tailwind CSS v4**, **SQLite (`better-sqlite3`)**, **Zod**, and **Vitest**. It passes **0 type errors**, **14/14 unit tests**, and a clean **13/13 route production build**. Thank you — let me now walk you through a live demo on `http://localhost:3000`."
+   > "The app is built with **Next.js 16**, **strict TypeScript**, **Tailwind CSS v4**, **PostgreSQL 18 (`pg (node-postgres)`)**, **Zod**, and **Vitest**. It passes **0 type errors**, **14/14 unit tests**, and a clean **13/13 route production build**. Thank you — let me now walk you through a live demo on `http://localhost:3000`."
 
 ---
 
@@ -41,8 +41,8 @@
 1. **How did you fix audio-to-word highlight drift?**
    - Instead of approximating via `currentTime / duration`, we buffer complete JSON frames from `msedge-tts`'s `WordBoundary` stream, map them 1-to-1 to whole passage tokens, and update highlights via `requestAnimationFrame` using binary search (`O(log n)`).
 2. **Does the app work without paid AI API keys?**
-   - Yes. It uses local SQLite storage, includes a built-in **Local Coach Mode** for grammar feedback and word auto-crediting, caches synthesized MP3 + timing JSON locally, and automatically falls back to browser Web Speech API if offline.
+   - Yes. It uses local PostgreSQL 18 storage, includes a built-in **Local Coach Mode** for grammar feedback and word auto-crediting, caches synthesized MP3 + timing JSON locally, and automatically falls back to browser Web Speech API if offline.
 3. **How do you ensure security and input validation?**
-   - All SQLite queries use prepared parameterized statements to prevent SQL injection, every API route validates payloads via **Zod**, and LLM API keys remain strictly server-side in environment variables.
+   - All PostgreSQL 18 queries use prepared parameterized statements to prevent SQL injection, every API route validates payloads via **Zod**, and LLM API keys remain strictly server-side in environment variables.
 4. **How was quality verified?**
    - Via strict `tsc --noEmit`, 14 automated **Vitest** unit tests (covering activation logic, inflection matching, LCS diffing, and curriculum integrity), clean `next build`, and live HTTP verification across the server routes.

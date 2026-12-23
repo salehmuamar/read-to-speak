@@ -1,13 +1,13 @@
 # Read to Speak
 
 > **Turn Passive English into Active Speaking (`A2 → C1`)**  
-> An interactive, bilingual (**English / Arabic RTL**) full-stack English learning platform combining **Neural HD audio with exact 1-to-1 word sync**, **Listen & Type (Dictation & Dictogloss)**, a **5-Use Word Activation Grid**, **Pronunciation Checking**, an **AI Study Partner**, and **multi-user SQLite accounts**.
+> An interactive, bilingual (**English / Arabic RTL**) full-stack English learning platform combining **Neural HD audio with exact 1-to-1 word sync**, **Listen & Type (Dictation & Dictogloss)**, a **5-Use Word Activation Grid**, **Pronunciation Checking**, an **AI Study Partner**, and **mandatory multi-user PostgreSQL 18 accounts**.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.5.3-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.3.1-149ECA?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.3.3-06B6D4?logo=tailwindcss)](https://tailwindcss.com/)
-[![SQLite](https://img.shields.io/badge/SQLite-WAL_Mode-003B57?logo=sqlite)](https://www.sqlite.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Vitest](https://img.shields.io/badge/Tests-17%2F17_Passing-6E9F18?logo=vitest)](https://vitest.dev/)
 
 ---
@@ -18,7 +18,7 @@
 - **Full CEFR Curriculum (`A2 → C1`):** **6 levels**, **36 original units** (5 core units + 1 Review per level), **18 Grammar in Context lessons**, and a **12-question Placement Test** aligned with Oxford 3000/5000, British Council, and Cambridge references.
 - **Neural HD Audio & 1-to-1 Karaoke Sync:** Powered by `msedge-tts` (5 US/UK voices) with optional **ElevenLabs** or offline **Kokoro-82M** support. Uses buffered `WordBoundary` metadata + `60fps` `requestAnimationFrame` binary search, real-time **Speed** (`0.75x / 1x / 1.25x`), **Repeat** (`1x / 2x / 3x / 5x`), **Shadow Mode**, and a draggable seek timeline.
 - **Listen & Type (`Dictation` & `Dictogloss`):** Sentence-by-sentence hidden audio dictation with **LCS word-level diff** + **Levenshtein typo tolerance**, instant percentage score, hints, and meaning-reconstruction keyword coverage.
-- **5-Use Word Activation Grid:** Track every word across 5 clickable uses (`0/5 → Activated`), add personal example sentences, and persist progress in SQLite.
+- **5-Use Word Activation Grid:** Track every word across 5 clickable uses (`0/5 → Activated`), add personal example sentences, and persist progress per user in PostgreSQL 18.
 - **Pronunciation Check:** Browser SpeechRecognition recording with clarity scoring that flags common Arabic-speaker confusions (`p/b`, `v/f`, `th`).
 - **AI Study Partner & Unit Generator:** Supports Gemini / OpenAI with a zero-key **Local Coach Mode** fallback, grammar correction, natural upgrades, auto-crediting of target words, and unlimited custom AI-generated units.
 - **Multi-User Accounts:** Sign up / Sign in / Logout (`/account`) secured with `scrypt` password hashing, `timingSafeEqual`, and HTTP-only `SameSite=Lax` SQLite session cookies.
@@ -30,7 +30,7 @@
 
 ![System Architecture (flowchart LR)](./docs/office/diagram_flowchart_lr.png)
 
-## Database Schema (SQLite — WAL Mode)
+## Database Schema (PostgreSQL 18 — 7 Tables, user_id Isolated)
 
 ![Database Schema (erDiagram)](./docs/office/diagram_er.png)
 

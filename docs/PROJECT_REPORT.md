@@ -42,7 +42,7 @@
 |---|---|---|
 | **Framework & Language** | Next.js `16.5.3` (App Router + Turbopack) + React `19.3.1` + TypeScript (strict) | بنية موحّدة للواجهة والـ API مع حماية مفاتيح الذكاء الاصطناعي على الخادم. |
 | **Styling & Typography** | Tailwind CSS `4.3.3` + `Newsreader` + `Inter` + `IBM Plex Sans Arabic` | تصميم تحريري متجاوب يدعم `RTL / LTR` وطباعة `A4` (`@media print`). |
-| **Database** | SQLite (`better-sqlite3`, WAL mode) | قاعدة بيانات محلية سريعة وصفرية الإعداد لحفظ التقدّم، التتبع، المحادثات، والوحدات المخصّصة. |
+| **Database** | PostgreSQL 18 (`pg (node-postgres)`, JSONB & user_id FK) | قاعدة بيانات محلية سريعة وصفرية الإعداد لحفظ التقدّم، التتبع، المحادثات، والوحدات المخصّصة. |
 | **Neural Audio & Sync** | `msedge-tts` (`audio-24khz-48kbitrate-mono-mp3` + `WordBoundary`) | صوت بشري واضح وواثق (5 أصوات US/UK) مع طوابع زمنية دقيقة لكل كلمة وكاش فوري. |
 | **Speech Input** | Web Speech API (`SpeechRecognition`) | تسجيل إجابات التحدث صوتياً مباشرة من المتصفح. |
 | **Validation** | `zod` | التحقق الصارم من جميع مدخلات الـ API لمنع البيانات غير الصالحة. |
@@ -59,7 +59,7 @@ flowchart LR
     L --> LT["Listen & Type (LCS Diff + Levenshtein)"]
     L --> AI["/api/ai-partner (Grammar Fix + Auto-Credit)"]
     L --> GEN["/api/generate-unit (Custom AI Units)"]
-    AI --> DB[("SQLite DB (WAL)")]
+    AI --> DB[("PostgreSQL 18 (user_id FK)")]
     L --> PRG["/api/units/[unitId]/progress"]
     PRG --> DB
     GEN --> DB
@@ -67,7 +67,7 @@ flowchart LR
 
 ---
 
-## 4. مخطط قاعدة البيانات (Database Schema — SQLite)
+## 4. مخطط قاعدة البيانات (Database Schema — PostgreSQL 18)
 
 ```mermaid
 erDiagram
@@ -173,7 +173,7 @@ erDiagram
 | **Live Route Checks** | HTTP GET على الصفحات والوحدات | **PASS** (`HTTP 200` on all tested routes) |
 | **Word Sync Accuracy** | `POST /api/tts` (`includeTimings: true`) on `b1-unit-01` | **PASS** (`142 / 142` exact word match) |
 | **TTS Cache Speed** | طلب أول vs طلب مكرّر | `2086ms` → **`35ms`** |
-| **SQLite Persistence** | `PATCH /api/units/b1-unit-01/progress` | **PASS** (تفعيل `5/5` وحفظ المثال) |
+| **PostgreSQL 18 Persistence** | `PATCH /api/units/b1-unit-01/progress` | **PASS** (تفعيل `5/5` وحفظ المثال) |
 
 ---
 

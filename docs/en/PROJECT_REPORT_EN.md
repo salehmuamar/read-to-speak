@@ -17,7 +17,7 @@
 The system organizes every study session around a focused **45-minute Input → Output → Review loop** spanning six CEFR proficiency tiers (**A2 → C1**):
 1. **Input Phase:** Studio-quality **Neural HD audio** with millisecond-exact word synchronization, interactive seek timeline, real-time speed/repeat controls, **Shadow Mode**, and a **hidden-by-default reading passage** to train pronunciation before sight-reading.
 2. **Listen & Type Phase:** Sentence-by-sentence **Dictation** and meaning-based **Dictogloss**, powered by an `LCS Word Diff` + `Levenshtein Distance` scoring engine.
-3. **Output Phase:** A persistent **5-Use Word Tracking Grid** (`0/5 → Activated`), 4 personal speaking prompts with browser voice recording (`SpeechRecognition`), and an **AI Study Partner** that corrects grammar, upgrades phrasing, and automatically credits target vocabulary in SQLite.
+3. **Output Phase:** A persistent **5-Use Word Tracking Grid** (`0/5 → Activated`), 4 personal speaking prompts with browser voice recording (`SpeechRecognition`), and an **AI Study Partner** that corrects grammar, upgrades phrasing, and automatically credits target vocabulary in PostgreSQL 18.
 
 ---
 
@@ -43,7 +43,7 @@ The system organizes every study session around a focused **45-minute Input → 
 |---|---|---|
 | **Framework & Language** | Next.js `16.5.3` (App Router + Turbopack) + React `19.3.1` + TypeScript (strict) | Unified frontend and secure server API routes keeping secrets server-side. |
 | **Styling & Fonts** | Tailwind CSS `4.3.3` + `Newsreader` + `Inter` + `IBM Plex Sans Arabic` | Editorial responsive design with native `RTL/LTR` and `@media print` A4 sheets. |
-| **Database** | SQLite (`better-sqlite3`, WAL mode) | Fast, zero-config local persistence for progress, tracking, chats, and custom units. |
+| **Database** | PostgreSQL 18 (`pg (node-postgres)`, JSONB & user_id FK) | Fast, zero-config local persistence for progress, tracking, chats, and custom units. |
 | **Neural Audio & Sync** | `msedge-tts` (`audio-24khz-48kbitrate-mono-mp3` + `WordBoundary`) | Natural US/UK voices with cached MP3 + exact word timing metadata. |
 | **Speech Input** | Web Speech API (`SpeechRecognition`) | Direct in-browser voice transcription for speaking prompts and AI chat. |
 | **Validation** | `zod` | Strict runtime schema validation on all API endpoints. |
@@ -58,7 +58,7 @@ flowchart LR
     L --> LT["Listen & Type (LCS Diff + Levenshtein)"]
     L --> AI["/api/ai-partner (Grammar Fix + Auto-Credit)"]
     L --> GEN["/api/generate-unit (Custom AI Units)"]
-    AI --> DB[("SQLite DB (WAL)")]
+    AI --> DB[("PostgreSQL 18 (user_id FK)")]
     L --> PRG["/api/units/[unitId]/progress"]
     PRG --> DB
     GEN --> DB
@@ -66,7 +66,7 @@ flowchart LR
 
 ---
 
-## 4. Database Schema (SQLite)
+## 4. Database Schema (PostgreSQL 18)
 
 ```mermaid
 erDiagram
@@ -150,7 +150,7 @@ Built referencing **Oxford 3000/5000**, **British Council LearnEnglish**, and **
    - Instant visual diff (`correct`, `typo`, `missing`, `extra`), hint generator, accuracy score (%), and target-word coverage (%).
 4. **AI Study Partner:**
    - Supports `GEMINI_API_KEY` and `OPENAI_API_KEY` plus a zero-key **Local Coach Mode**.
-   - Auto-credits detected target words directly into `word_tracking` in SQLite.
+   - Auto-credits detected target words directly into `word_tracking` in PostgreSQL 18.
 
 ---
 

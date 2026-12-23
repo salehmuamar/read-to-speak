@@ -4,7 +4,6 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
-import { requireAuthUser } from "@/lib/auth-guard";
 
 const ALLOWED_VOICES = [
   "en-US-GuyNeural",
@@ -276,8 +275,6 @@ async function synthesizeWithEdge(
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
-  const auth = await requireAuthUser(request);
-  if (auth.response) return auth.response;
   try {
     const body: unknown = await request.json();
     const parsed = TtsRequestSchema.safeParse(body);

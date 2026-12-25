@@ -43,10 +43,10 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-[var(--canvas)] text-[var(--ink)] selection:bg-[#d8eeeb] selection:text-[#111c1b]">
         <LocaleProvider>
-          <Suspense fallback={<div className="h-[61px] border-b border-[#e2e7e5] bg-[#fbfbf9]" />}>
+          <Suspense fallback={<div className="h-16 border-b border-[#e2e7e5] bg-[#fbfbf9]" />}>
             <Navbar />
           </Suspense>
-          <main className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 print:max-w-none print:p-0">
+          <main className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-8 print:max-w-none print:p-0">
             {children}
           </main>
           <Footer />

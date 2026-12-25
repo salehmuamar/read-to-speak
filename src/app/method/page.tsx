@@ -145,103 +145,96 @@ export default function MethodPage() {
   const active = TOUR_LESSONS[selectedIdx];
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="space-y-10 pt-2">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e2e7e5] pb-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#111c1b]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0f6b64]">
+            {locale === "ar" ? "دليل النظام" : "System Guide"}
+          </div>
+          <h1 className="mt-1 font-serif text-3xl font-medium tracking-tight text-[#111c1b] sm:text-4xl">
             {locale === "ar" ? "جولة المنهج التفاعلية" : "Interactive Method Tour"}
           </h1>
-          <p className="text-sm text-[#475654]">
-            {locale === "ar"
-              ? "كيف يشتغل نظام Read to Speak خطوة بخطوة"
-              : "How the Read to Speak system works step-by-step"}
-          </p>
         </div>
         <Link
           href="/learn/B1/b1-unit-01"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#111c1b] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f6b64]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#0f6b64] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0b534d]"
         >
-          <span>{locale === "ar" ? "ابدأ التطبيق الآن" : "Try B1 Core Unit 01"}</span>
-          <ArrowRight className="h-4 w-4" />
+          <span>{locale === "ar" ? "جرّب الدرس الأول" : "Try B1 Core Unit 01"}</span>
+          <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
-        <aside className="space-y-2 rounded-2xl border border-[#e2e7e5] bg-white p-3 shadow-sm">
-          {TOUR_LESSONS.map((lesson, idx) => (
-            <button
-              key={lesson.num}
-              type="button"
-              onClick={() => setSelectedIdx(idx)}
-              className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-sm font-semibold transition ${
-                idx === selectedIdx
-                  ? "bg-[#111c1b] text-white"
-                  : "text-[#475654] hover:bg-[#f3f6f5]"
-              }`}
-            >
-              <span
-                className={`text-xs font-bold ${
-                  idx === selectedIdx ? "text-[#cce9e4]" : "text-[#84928f]"
+      {/* Open Editorial Split (NO nested card boxes) */}
+      <div className="grid gap-10 lg:grid-cols-[260px_1fr] lg:gap-16">
+        <aside className="divide-y divide-[#e2e7e5] border-y border-[#e2e7e5] lg:border-b-0">
+          {TOUR_LESSONS.map((lesson, idx) => {
+            const active = idx === selectedIdx;
+            return (
+              <button
+                key={lesson.num}
+                type="button"
+                onClick={() => setSelectedIdx(idx)}
+                className={`flex w-full items-center gap-3.5 py-3.5 text-start text-sm transition ${
+                  active
+                    ? "font-semibold text-[#0f6b64]"
+                    : "font-medium text-[#687774] hover:text-[#111c1b]"
                 }`}
               >
-                {lesson.num}
-              </span>
-              <span>{locale === "ar" ? lesson.arTitle : lesson.title}</span>
-            </button>
-          ))}
+                <span className="font-mono text-xs tabular-nums opacity-70">
+                  {lesson.num}
+                </span>
+                <span>{locale === "ar" ? lesson.arTitle : lesson.title}</span>
+              </button>
+            );
+          })}
         </aside>
 
-        <section className="space-y-6 rounded-3xl border border-[#e2e7e5] bg-white p-6 shadow-sm sm:p-8">
-          <div className="grid gap-2 sm:grid-cols-4">
-            {active.kpis.map((kpi) => (
-              <div
-                key={kpi}
-                className="rounded-xl border border-[#e2e7e5] bg-[#f7f9f8] px-3 py-2 text-center text-xs font-bold text-[#1f2d2b]"
-              >
-                {kpi}
-              </div>
-            ))}
-          </div>
-
+        <section className="max-w-2xl space-y-7">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#0f6b64]">
+            <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0f6b64]">
               Lesson {active.num} of 06
             </div>
-            <h2 className="mt-1 text-2xl font-bold text-[#111c1b]">
+            <h2 className="mt-1 font-serif text-3xl font-medium text-[#111c1b]">
               {locale === "ar" ? active.arTitle : active.title}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#475654]">
+            <p className="mt-4 text-base leading-relaxed text-[#475654]">
               {locale === "ar" ? active.arSummary : active.summary}
             </p>
           </div>
 
-          <ul className="space-y-3">
+          <div className="grid grid-cols-2 gap-4 border-y border-[#e2e7e5] py-4 text-xs font-semibold text-[#111c1b] sm:grid-cols-4">
+            {active.kpis.map((kpi) => (
+              <div key={kpi}>{kpi}</div>
+            ))}
+          </div>
+
+          <ul className="space-y-3.5">
             {(locale === "ar" ? active.arBullets : active.bullets).map((b) => (
               <li
                 key={b}
-                className="flex items-start gap-2.5 rounded-xl bg-emerald-50/60 p-3.5 text-sm font-medium text-emerald-950"
+                className="flex items-start gap-3 text-sm leading-relaxed text-[#111c1b]"
               >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0f6b64]" />
                 <span>{b}</span>
               </li>
             ))}
           </ul>
 
-          <div className="flex items-center justify-between border-t border-[#edf0ef] pt-4">
+          <div className="flex items-center justify-between border-t border-[#e2e7e5] pt-5">
             <button
               type="button"
               disabled={selectedIdx === 0}
               onClick={() => setSelectedIdx((i) => Math.max(0, i - 1))}
-              className="rounded-xl border border-[#d3dcd9] px-4 py-2 text-xs font-semibold text-[#475654] disabled:opacity-40"
+              className="text-sm font-semibold text-[#475654] hover:text-[#111c1b] disabled:opacity-35"
             >
-              Previous
+              ← Previous
             </button>
             <button
               type="button"
               onClick={() =>
                 setSelectedIdx((i) => (i + 1) % TOUR_LESSONS.length)
               }
-              className="rounded-xl bg-[#0f6b64] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0b534d]"
+              className="rounded-full bg-[#0f6b64] px-5 py-2 text-xs font-semibold text-white hover:bg-[#0b534d]"
             >
               {selectedIdx === TOUR_LESSONS.length - 1 ? "Restart Tour" : "Next Step →"}
             </button>

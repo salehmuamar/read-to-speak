@@ -2,17 +2,24 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Lock, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Lock, RotateCcw } from "lucide-react";
 import { PLACEMENT_QUESTIONS } from "@/data/curriculum/placement";
 import { getLevelInfo } from "@/data/curriculum/levels";
 import { scorePlacementTest, type PlacementResult } from "@/lib/learning-logic";
 import { useLocale } from "@/components/LocaleProvider";
 
+/**
+ * Focused Single-Question Placement Flow:
+ * - One question on screen at a time (no giant 12-card wall)
+ * - Hides CEFR level tags during the test for honest evaluation
+ * - Clean hairline progress bar + conversion CTA on completion
+ */
 export default function PlacementTestPage() {
   const { locale } = useLocale();
   const [answers, setAnswers] = useState<number[]>(() =>
     PLACEMENT_QUESTIONS.map(() => -1),
   );
+  const [currentIdx, setCurrentIdx] = useState<number>(0);
   const [result, setResult] = useState<PlacementResult | null>(null);
   const [isSignedIn, setIsSignedIn] = useState<boolean>(false);
 
@@ -22,12 +29,13 @@ export default function PlacementTestPage() {
       .then((data: { user?: { id: number } | null } | null) => {
         setIsSignedIn(Boolean(data?.user));
       })
-      .catch(() => {
-        setIsSignedIn(false);
-      });
+      .catch(() => setIsSignedIn(false));
   }, []);
 
-  const allAnswered = answers.every((a) => a >= 0);
+  const total = PLACEMENT_QUESTIONS.length;
+  const answeredCount = answers.filter((a) => a >= 0).length;
+  const allAnswered = answeredCount === total;
+  const currentQ = PLACEMENT_QUESTIONS[currentIdx];
 
   const handleSubmit = () => {
     const scored = scorePlacementTest(
@@ -40,58 +48,47 @@ export default function PlacementTestPage() {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ currentLevel: scored.recommendedLevel }),
-      }).catch(() => {
-        // Non-fatal preference update
-      });
+      }).catch(() => {});
     }
   };
 
   const handleReset = () => {
     setAnswers(PLACEMENT_QUESTIONS.map(() => -1));
+    setCurrentIdx(0);
     setResult(null);
   };
 
   const recommendedInfo = result ? getLevelInfo(result.recommendedLevel) : null;
 
-  return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-[#111c1b]">
-          {locale === "ar"
-            ? "اختبار تحديد المستوى (A2 → C1)"
-            : "Vocabulary Placement Test (A2 → C1)"}
-        </h1>
-        <p className="mt-1 text-sm text-[#475654]">
-          {locale === "ar"
-            ? "اختر الكلمة الأنسب للسياق في كل جملة لتحديد أفضل نقطة بداية لك."
-            : "Choose the word that fits each context best to find your recommended starting tier."}
-        </p>
-      </div>
-
-      {result && recommendedInfo && (
-        <section className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6 shadow-sm">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-800">
+  if (result && recommendedInfo) {
+    return (
+      <div className="mx-auto max-w-2xl space-y-10 pt-4">
+        <div className="space-y-4 border-b border-[#e2e7e5] pb-8 text-center">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#0f6b64]">
             <CheckCircle2 className="h-4 w-4" />
             <span>
-              Score: {result.score} / {result.total}
+              {result.score} / {result.total} Correct
             </span>
           </div>
-          <h2 className="mt-2 text-2xl font-bold text-[#111c1b]">
-            Recommended Level: {result.recommendedLevel}
-          </h2>
-          <p className="mt-1 text-sm text-[#475654]">
+          <h1 className="font-serif text-4xl font-medium text-[#111c1b] sm:text-5xl">
+            {locale === "ar"
+              ? `مستواك المقترح: ${result.recommendedLevel}`
+              : `Recommended Level: ${result.recommendedLevel}`}
+          </h1>
+          <p className="mx-auto max-w-lg text-sm leading-relaxed text-[#475654]">
             {locale === "ar" ? result.arabicSummary : result.summary}
           </p>
-          <div className="mt-5 flex flex-wrap gap-3">
+
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
             {isSignedIn ? (
               <Link
                 href={`/learn/${encodeURIComponent(recommendedInfo.id)}/${encodeURIComponent(recommendedInfo.previewUnitId)}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#111c1b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f6b64]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0f6b64] px-7 py-3 text-sm font-semibold text-white hover:bg-[#0b534d]"
               >
                 <span>
                   {locale === "ar"
                     ? `ابدأ مستوى ${recommendedInfo.id} الآن`
-                    : `Start ${recommendedInfo.id} Unit Now`}
+                    : `Start ${recommendedInfo.id} Unit`}
                 </span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
@@ -99,108 +96,166 @@ export default function PlacementTestPage() {
               <>
                 <Link
                   href={`/account?next=${encodeURIComponent(`/learn/${recommendedInfo.id}/${recommendedInfo.previewUnitId}`)}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#111c1b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f6b64]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0f6b64] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0b534d]"
                 >
-                  <Lock className="h-4 w-4 text-[#cce9e4]" />
+                  <Lock className="h-4 w-4" />
                   <span>
                     {locale === "ar"
-                      ? `أنشئ حساباً مجانياً لحفظ مستوى ${recommendedInfo.id} وفتح الـ 36 وحدة`
-                      : `Create Free Account to Save ${recommendedInfo.id} & Unlock All 36 Units`}
+                      ? `أنشئ حساباً لحفظ مستوى ${recommendedInfo.id} وفتح الـ 36 وحدة`
+                      : `Create Free Account to Save ${recommendedInfo.id}`}
                   </span>
-                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/learn/B1/b1-unit-01"
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-600 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-900 hover:bg-emerald-100"
+                  className="border-b border-[#111c1b]/30 pb-0.5 text-sm font-semibold text-[#111c1b] hover:border-[#0f6b64] hover:text-[#0f6b64]"
                 >
-                  <span>
-                    {locale === "ar"
-                      ? "جرّب الدرس التجريبي المجاني (B1)"
-                      : "Try Free Sample Lesson (B1)"}
-                  </span>
+                  {locale === "ar" ? "جرّب درس B1 المجاني" : "Try Free B1 Lesson"}
                 </Link>
               </>
             )}
+
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#d3dcd9] bg-white px-4 py-2.5 text-sm font-semibold text-[#475654] hover:bg-[#f7f9f8]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#687774] hover:text-[#111c1b]"
             >
-              <RotateCcw className="h-4 w-4" />
-              <span>{locale === "ar" ? "إعادة الاختبار" : "Retake Test"}</span>
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>{locale === "ar" ? "إعادة الاختبار" : "Retake"}</span>
             </button>
           </div>
-        </section>
-      )}
+        </div>
 
-      <div className="space-y-4">
-        {PLACEMENT_QUESTIONS.map((q, qIdx) => (
-          <div
-            key={q.id}
-            className="rounded-2xl border border-[#e2e7e5] bg-white p-5 shadow-sm"
-            dir="ltr"
-          >
-            <div className="flex items-center justify-between text-xs font-bold text-[#84928f]">
-              <span>Question {qIdx + 1} of {PLACEMENT_QUESTIONS.length}</span>
-              <span className="rounded bg-[#f3f6f5] px-2 py-0.5 text-[#475654]">
-                {q.level}
-              </span>
-            </div>
-            <p className="mt-2 text-base font-medium text-[#111c1b]">
-              {q.sentence}
-            </p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {q.options.map((option, optIdx) => {
-                const selected = answers[qIdx] === optIdx;
-                const isCorrect = result && optIdx === q.correctIndex;
-                const isWrongSelected =
-                  result && selected && optIdx !== q.correctIndex;
-                return (
-                  <button
-                    key={option}
-                    type="button"
-                    disabled={Boolean(result)}
-                    onClick={() =>
-                      setAnswers((prev) =>
-                        prev.map((val, i) => (i === qIdx ? optIdx : val)),
-                      )
-                    }
-                    className={`rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition ${
-                      isCorrect
-                        ? "border-emerald-600 bg-emerald-50 text-emerald-900"
-                        : isWrongSelected
-                          ? "border-rose-500 bg-rose-50 text-rose-900"
-                          : selected
-                            ? "border-stone-900 bg-[#111c1b] text-white"
-                            : "border-[#e2e7e5] bg-[#f7f9f8] text-[#1f2d2b] hover:border-[#0f6b64]"
-                    }`}
-                  >
-                    {option}
-                  </button>
-                );
-              })}
-            </div>
-            {result && (
-              <p className="mt-2.5 text-xs text-[#475654]">{q.explanation}</p>
-            )}
+        {/* Review answers neatly as a hairline list */}
+        <div className="space-y-4">
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#687774]">
+            {locale === "ar" ? "مراجعة الإجابات" : "Answer Review"}
+          </h2>
+          <div className="divide-y divide-[#e2e7e5] border-y border-[#e2e7e5]">
+            {PLACEMENT_QUESTIONS.map((q, idx) => {
+              const ok = answers[idx] === q.correctIndex;
+              return (
+                <div key={q.id} className="space-y-1 py-4" dir="ltr">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-[#111c1b]">
+                      {idx + 1}. {q.sentence}
+                    </span>
+                    <span
+                      className={`shrink-0 font-bold ${
+                        ok ? "text-emerald-700" : "text-rose-700"
+                      }`}
+                    >
+                      {q.options[q.correctIndex]}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#687774]">{q.explanation}</p>
+                </div>
+              );
+            })}
           </div>
-        ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-10 pt-6">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.16em] text-[#687774]">
+          <span>
+            {locale === "ar"
+              ? `السؤال ${currentIdx + 1} من ${total}`
+              : `Question ${currentIdx + 1} of ${total}`}
+          </span>
+          <span className="text-[#0f6b64]">
+            {Math.round((answeredCount / total) * 100)}%
+          </span>
+        </div>
+        <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#e2e7e5]">
+          <div
+            className="h-full bg-[#0f6b64] transition-all duration-300"
+            style={{ width: `${((currentIdx + 1) / total) * 100}%` }}
+          />
+        </div>
       </div>
 
-      {!result && (
-        <div className="flex justify-end">
+      {/* Single focused question — CEFR level intentionally hidden */}
+      <div className="space-y-8" dir="ltr">
+        <h1 className="font-serif text-2xl font-medium leading-relaxed text-[#111c1b] sm:text-3xl">
+          {currentQ.sentence}
+        </h1>
+
+        <div className="divide-y divide-[#e2e7e5] border-y border-[#e2e7e5]">
+          {currentQ.options.map((option, optIdx) => {
+            const selected = answers[currentIdx] === optIdx;
+            return (
+              <button
+                key={option}
+                type="button"
+                onClick={() => {
+                  setAnswers((prev) =>
+                    prev.map((val, i) => (i === currentIdx ? optIdx : val)),
+                  );
+                  if (currentIdx < total - 1) {
+                    setTimeout(() => setCurrentIdx((i) => Math.min(total - 1, i + 1)), 180);
+                  }
+                }}
+                className={`flex w-full items-center justify-between px-3 py-4 text-left text-base transition ${
+                  selected
+                    ? "bg-[#eaf4f2] font-semibold text-[#0f6b64]"
+                    : "text-[#111c1b] hover:bg-[#f3f6f5]"
+                }`}
+              >
+                <span>{option}</span>
+                <span
+                  className={`h-4 w-4 rounded-full border-2 transition ${
+                    selected
+                      ? "border-[#0f6b64] bg-[#0f6b64]"
+                      : "border-[#c8d0ce]"
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between pt-2">
+        <button
+          type="button"
+          disabled={currentIdx === 0}
+          onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#475654] transition hover:text-[#111c1b] disabled:opacity-35"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>{locale === "ar" ? "السابق" : "Previous"}</span>
+        </button>
+
+        {currentIdx < total - 1 ? (
+          <button
+            type="button"
+            onClick={() => setCurrentIdx((i) => Math.min(total - 1, i + 1))}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#111c1b] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f6b64]"
+          >
+            <span>{locale === "ar" ? "التالي" : "Next"}</span>
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        ) : (
           <button
             type="button"
             disabled={!allAnswered}
             onClick={handleSubmit}
-            className="rounded-xl bg-[#0f6b64] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0b534d] disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0f6b64] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0b534d] disabled:opacity-40"
           >
-            {allAnswered
-              ? "See My Level"
-              : `Answer all questions (${answers.filter((a) => a >= 0).length}/${PLACEMENT_QUESTIONS.length})`}
+            <span>
+              {allAnswered
+                ? locale === "ar"
+                  ? "اعرض مستواي"
+                  : "See My Level"
+                : `${answeredCount}/${total} answered`}
+            </span>
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

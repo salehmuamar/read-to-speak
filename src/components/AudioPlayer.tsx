@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
-  Headphones,
   Loader2,
   Pause,
   Play,
   Repeat,
   RotateCcw,
-  Sparkles,
 } from "lucide-react";
 import {
   getPreferredVoiceId,
@@ -46,6 +44,10 @@ interface AudioPlayerProps {
 const SPEEDS = [0.75, 1, 1.25] as const;
 const REPEATS = [1, 2, 3, 5] as const;
 
+/**
+ * Slim Docked Studio Transport Bar (fixed bottom on desktop & mobile).
+ * Preserves 100% of Neural HD WordBoundary sync, Speed, Repeat, and Shadow Mode.
+ */
 export function AudioPlayer({
   unitTitle,
   passage,
@@ -65,9 +67,7 @@ export function AudioPlayer({
   const [voiceId, setVoiceId] = useState<NeuralVoiceOption["id"]>(
     "en-US-GuyNeural",
   );
-  const [engineUsed, setEngineUsed] = useState<"neural" | "browser" | null>(
-    null,
-  );
+  const [engineUsed, setEngineUsed] = useState<"neural" | "browser" | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -196,9 +196,7 @@ export function AudioPlayer({
       setIsPlaying(false);
       setIsLoading(false);
       setShadowCountdown(0);
-      if (idx >= sentences.length) {
-        onShadowComplete();
-      }
+      if (idx >= sentences.length) onShadowComplete();
       return;
     }
 
@@ -250,75 +248,77 @@ export function AudioPlayer({
   };
 
   return (
-    <section className="rounded-2xl border border-[#e2e7e5] bg-white p-5 shadow-sm print:hidden">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0f6b64]">
-            <span className="inline-flex items-center gap-1.5">
-              <Headphones className="h-3.5 w-3.5" />
-              <span>{t.nowListening}</span>
+    <section
+      aria-label="Audio Studio Transport"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e2e7e5] bg-white/95 backdrop-blur-md print:hidden"
+    >
+      {/* Floating compact Shadow prompt directly above the docked bar */}
+      {isShadowing && (
+        <div className="border-b border-[#bedcd7] bg-[#eaf4f2] px-4 py-2 text-xs text-[#111c1b] sm:px-8">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+            <span className="font-semibold text-[#0f6b64]">
+              Shadow {shadowSentenceIdx + 1}/{sentences.length} ·{" "}
+              {isLoading
+                ? "Loading..."
+                : shadowCountdown > 0
+                  ? `Repeat aloud (${shadowCountdown}s)`
+                  : "Listen..."}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold normal-case tracking-normal text-emerald-800 ring-1 ring-emerald-200">
-              <Sparkles className="h-3 w-3" />
-              <span>
-                {engineUsed === "browser"
-                  ? locale === "ar"
-                    ? "صوت المتصفح (بديل)"
-                    : "Browser Voice Fallback"
-                  : locale === "ar"
-                    ? "صوت بشري Neural HD"
-                    : "Neural HD Voice"}
-              </span>
+            <span className="truncate font-medium" dir="ltr">
+              {sentences[shadowSentenceIdx]}
             </span>
           </div>
-          <h2 className="mt-1 font-serif text-xl font-semibold text-[#111c1b]">
-            {unitTitle}
-          </h2>
-          <p className="mt-0.5 text-xs text-[#687774]">{t.listenTip}</p>
         </div>
+      )}
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-full bg-[#eaf4f2] px-3 py-1 font-semibold text-[#0f6b64] ring-1 ring-[#bedcd7]">
-            Listens: {listenCount} / 5
-          </span>
-          <span className="rounded-full bg-[#eaf4f2] px-3 py-1 font-semibold text-[#0f6b64] ring-1 ring-[#bedcd7]">
-            Shadow: {shadowCount}
-          </span>
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-2.5 sm:flex-nowrap sm:gap-5 sm:px-8">
+        {/* Left: Play + Restart + Track Info */}
+        <div className="flex min-w-0 items-center gap-2.5">
           <button
             type="button"
-            onClick={onMarkComplete}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold transition ${
-              audioCompleted
-                ? "bg-emerald-600 text-white"
-                : "border border-[#d3dcd9] bg-white text-[#475654] hover:border-emerald-500 hover:text-emerald-700"
-            }`}
+            onClick={handleTogglePlay}
+            aria-label={isPlaying && !isShadowing ? "Pause audio" : "Play audio"}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0f6b64] text-white transition hover:bg-[#0b534d]"
           >
-            <CheckCircle2 className="h-3.5 w-3.5" />
-            <span>
-              {audioCompleted ? t.audioCompletedBadge : t.finishAudioComplete}
-            </span>
+            {isLoading && !isShadowing ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : isPlaying && !isShadowing ? (
+              <Pause className="h-4 w-4 fill-current" />
+            ) : (
+              <Play className="ml-0.5 h-4 w-4 fill-current" />
+            )}
           </button>
+
+          <button
+            type="button"
+            onClick={handleRestart}
+            title={t.restart}
+            aria-label={t.restart}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#687774] transition hover:bg-[#f3f6f5] hover:text-[#111c1b]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+
+          <div className="hidden min-w-0 lg:block lg:max-w-[190px]">
+            <div className="truncate text-xs font-semibold text-[#111c1b]">
+              {unitTitle}
+            </div>
+            <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#687774]">
+              <span>{engineUsed === "browser" ? "Browser TTS" : "Neural HD"}</span>
+              <span>·</span>
+              <span>{listenCount}/5 listens</span>
+              {currentLoop > 0 && isPlaying && !isShadowing && (
+                <span>· L{currentLoop}/{repeatTarget}</span>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
 
-      {/* Circular Play Button + Draggable Seek Timeline Bar + Restart Icon */}
-      <div className="mt-5 flex items-center gap-4" dir="ltr">
-        <button
-          type="button"
-          onClick={handleTogglePlay}
-          aria-label={isPlaying && !isShadowing ? "Pause audio" : "Play audio"}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal-700 text-white shadow-sm ring-4 ring-[#bedcd7]/80 transition hover:bg-teal-800"
-        >
-          {isLoading && !isShadowing ? (
-            <Loader2 className="h-5 w-5 animate-spin" />
-          ) : isPlaying && !isShadowing ? (
-            <Pause className="h-5 w-5 fill-current" />
-          ) : (
-            <Play className="ml-0.5 h-5 w-5 fill-current" />
-          )}
-        </button>
-
-        <div className="flex-1">
+        {/* Center: Scrubber Timeline */}
+        <div className="flex flex-1 items-center gap-2.5" dir="ltr">
+          <span className="w-9 text-right font-mono text-[11px] tabular-nums text-[#687774]">
+            {formatTime(currentTime)}
+          </span>
           <input
             type="range"
             min={0}
@@ -332,89 +332,24 @@ export function AudioPlayer({
               seekSpeech(nextSec);
             }}
             aria-label="Audio timeline"
-            className="h-2 w-full cursor-pointer appearance-none rounded-full bg-stone-200 accent-teal-700 disabled:cursor-default disabled:opacity-60"
+            className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#e2e7e5] accent-[#0f6b64] disabled:cursor-default disabled:opacity-60"
             style={
               duration > 0
                 ? {
-                    background: `linear-gradient(to right, #0f766e ${(currentTime / duration) * 100}%, #e7e5e4 ${(currentTime / duration) * 100}%)`,
+                    background: `linear-gradient(to right, #0f6b64 ${(currentTime / duration) * 100}%, #e2e7e5 ${(currentTime / duration) * 100}%)`,
                   }
                 : undefined
             }
           />
-          <div className="mt-1.5 flex items-center justify-between font-mono text-[11px] font-medium tabular-nums text-[#687774]">
-            <span>{formatTime(currentTime)}</span>
-            <span>{duration > 0 ? formatTime(duration) : "--:--"}</span>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleRestart}
-          title={t.restart}
-          aria-label={t.restart}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e2e7e5] bg-white text-teal-800 transition hover:border-teal-400 hover:bg-teal-50"
-        >
-          <RotateCcw className="h-4 w-4" />
-        </button>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={handleToggleShadow}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
-            isShadowing
-              ? "bg-[#0f6b64] text-white"
-              : "border border-sky-300 bg-[#eaf4f2] text-[#0f6b64] hover:bg-sky-100"
-          }`}
-        >
-          <Repeat className="h-3.5 w-3.5" />
-          <span>{isShadowing ? t.shadowStop : t.shadowMode}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={handleRestart}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 hover:underline"
-        >
-          <Repeat className="h-3.5 w-3.5" />
-          <span>{locale === "ar" ? "إعادة من البداية" : "Repeat from the beginning"}</span>
-        </button>
-
-        {currentLoop > 0 && isPlaying && !isShadowing && (
-          <span className="text-xs font-medium text-[#687774]">
-            Loop {currentLoop} / {repeatTarget}
+          <span className="w-9 font-mono text-[11px] tabular-nums text-[#687774]">
+            {duration > 0 ? formatTime(duration) : "--:--"}
           </span>
-        )}
-      </div>
-
-      {isShadowing && (
-        <div className="mt-4 rounded-xl border border-[#bedcd7] bg-[#eaf4f2]/70 p-3.5 text-sm text-sky-950">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#0f6b64]">
-            <span>
-              Shadowing sentence {shadowSentenceIdx + 1} / {sentences.length}
-            </span>
-            <span>
-              {isLoading
-                ? "Loading studio voice..."
-                : shadowCountdown > 0
-                  ? `Repeat aloud now... (${shadowCountdown}s)`
-                  : "Listen carefully..."}
-            </span>
-          </div>
-          <p className="mt-1.5 font-medium" dir="ltr">
-            {sentences[shadowSentenceIdx]}
-          </p>
         </div>
-      )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#edf0ef] pt-4 text-xs">
-        <div className="flex items-center gap-2">
-          <label htmlFor="voice-select" className="font-semibold text-[#475654]">
-            {locale === "ar" ? "الصوت:" : "Voice:"}
-          </label>
+        {/* Right: Compact Controls */}
+        <div className="flex shrink-0 items-center gap-2 text-xs">
           <select
-            id="voice-select"
+            aria-label="Voice"
             value={voiceId}
             onChange={(e) => {
               const next = e.target.value as NeuralVoiceOption["id"];
@@ -425,7 +360,7 @@ export function AudioPlayer({
               }
             }}
             dir="ltr"
-            className="rounded-lg border border-[#e2e7e5] bg-[#f7f9f8] px-2.5 py-1.5 text-xs font-semibold text-[#1f2d2b] focus:border-[#0f6b64] focus:outline-none"
+            className="hidden max-w-[140px] rounded-lg border border-[#e2e7e5] bg-[#f7f9f8] px-2 py-1 text-[11px] font-medium text-[#111c1b] focus:border-[#0f6b64] focus:outline-none xl:block"
           >
             {NEURAL_VOICES.map((voice) => (
               <option key={voice.id} value={voice.id}>
@@ -433,59 +368,74 @@ export function AudioPlayer({
               </option>
             ))}
           </select>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-[#475654]">{t.speed}:</span>
-            <div className="flex rounded-lg bg-[#f3f6f5] p-0.5">
-              {SPEEDS.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => {
-                    setSpeed(option);
-                    speedRef.current = option;
-                    setSpeechRate(option);
-                  }}
-                  className={`rounded-md px-2.5 py-1 font-semibold transition ${
-                    speed === option
-                      ? "bg-white text-[#111c1b] shadow-sm"
-                      : "text-[#475654] hover:text-[#111c1b]"
-                  }`}
-                >
-                  {option}x
-                </button>
-              ))}
-            </div>
-          </div>
+          <select
+            aria-label={t.speed}
+            value={speed}
+            onChange={(e) => {
+              const next = Number(e.target.value);
+              setSpeed(next);
+              speedRef.current = next;
+              setSpeechRate(next);
+            }}
+            className="rounded-lg border border-[#e2e7e5] bg-[#f7f9f8] px-2 py-1 text-[11px] font-semibold text-[#111c1b] focus:border-[#0f6b64] focus:outline-none"
+          >
+            {SPEEDS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}x
+              </option>
+            ))}
+          </select>
 
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-[#475654]">{t.repeat}:</span>
-            <div className="flex rounded-lg bg-[#f3f6f5] p-0.5">
-              {REPEATS.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => {
-                    setRepeatTarget(option);
-                    repeatTargetRef.current = option;
-                  }}
-                  className={`rounded-md px-2.5 py-1 font-semibold transition ${
-                    repeatTarget === option
-                      ? "bg-white text-[#111c1b] shadow-sm"
-                      : "text-[#475654] hover:text-[#111c1b]"
-                  }`}
-                >
-                  {option}x
-                </button>
-              ))}
-            </div>
-          </div>
+          <select
+            aria-label={t.repeat}
+            value={repeatTarget}
+            onChange={(e) => {
+              const next = Number(e.target.value);
+              setRepeatTarget(next);
+              repeatTargetRef.current = next;
+            }}
+            title={locale === "ar" ? "عدد التكرارات" : "Repeat count"}
+            className="hidden rounded-lg border border-[#e2e7e5] bg-[#f7f9f8] px-2 py-1 text-[11px] font-semibold text-[#111c1b] focus:border-[#0f6b64] focus:outline-none sm:block"
+          >
+            {REPEATS.map((opt) => (
+              <option key={opt} value={opt}>
+                ↻ {opt}x
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={handleToggleShadow}
+            title={`Shadow (${shadowCount})`}
+            className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold transition ${
+              isShadowing
+                ? "bg-[#0f6b64] text-white"
+                : "border border-[#e2e7e5] bg-white text-[#475654] hover:border-[#0f6b64] hover:text-[#0f6b64]"
+            }`}
+          >
+            <Repeat className="h-3 w-3" />
+            <span className="hidden md:inline">
+              {isShadowing ? t.shadowStop : "Shadow"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onMarkComplete}
+            title={audioCompleted ? t.audioCompletedBadge : t.finishAudioComplete}
+            aria-label="Mark listening complete"
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition ${
+              audioCompleted
+                ? "bg-emerald-600 text-white"
+                : "border border-[#e2e7e5] bg-white text-[#687774] hover:border-emerald-600 hover:text-emerald-700"
+            }`}
+          >
+            <CheckCircle2 className="h-4 w-4" />
+          </button>
         </div>
       </div>
-
-      <p className="mt-3 text-xs text-[#687774]">{t.quickTip}</p>
     </section>
   );
 }

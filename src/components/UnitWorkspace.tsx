@@ -170,15 +170,15 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-24 print:pb-0">
       {isGuestPreview && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#bedcd7] bg-[#eaf4f2] px-4 py-3 text-xs font-semibold text-[#111c1b] print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-[#bedcd7] bg-[#eaf4f2] px-4 py-2.5 text-xs font-medium text-[#111c1b] print:hidden">
           <span>
-            ✨ Free Sample Preview — Explore this full B1 lesson. Create a free account to save your progress and unlock all 36 units, Grammar Library & AI Unit Generator.
+            Free Sample Preview — Explore this full B1 lesson. Create a free account to save progress and unlock all 36 units.
           </span>
           <Link
             href={`/account?next=${encodeURIComponent(`/learn/${unit.level}/${unit.id}`)}`}
-            className="rounded-xl bg-[#111c1b] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0f6b64]"
+            className="rounded-full bg-[#0f6b64] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0b534d]"
           >
             Create Free Account
           </Link>
@@ -191,45 +191,41 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
         onClose={() => setPrintOpen(false)}
       />
 
-      <div className={`space-y-6 ${printOpen ? "hidden" : ""}`}>
-        {/* Top Breadcrumb + 45-min Session Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#e2e7e5] bg-white p-4 shadow-sm">
-          <div className="flex items-center gap-3">
+      <div className={`space-y-7 ${printOpen ? "hidden" : ""}`}>
+        {/* Compact Editorial Unit Header (no heavy outer box) */}
+        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e2e7e5] pb-5">
+          <div className="flex items-start gap-3">
             <Link
               href="/"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#e2e7e5] text-[#475654] transition hover:bg-[#f3f6f5] hover:text-[#111c1b]"
+              className="mt-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e2e7e5] text-[#475654] transition hover:border-[#0f6b64] hover:text-[#0f6b64]"
               aria-label="Back to levels"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0f6b64]">
-                <span>{unit.level}</span>
-                <span>·</span>
-                <span>Unit {unit.label}</span>
-                <span>·</span>
-                <span>{unit.topic}</span>
+              <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#0f6b64]">
+                {unit.level} · Unit {unit.label} · {unit.topic}
               </div>
-              <h1 className="text-xl font-bold text-[#111c1b]">{unit.title}</h1>
+              <h1 className="mt-0.5 font-serif text-3xl font-medium tracking-tight text-[#111c1b] sm:text-4xl">
+                {unit.title}
+              </h1>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 print:hidden">
             <button
               type="button"
               onClick={() => setTimerRunning((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2e7e5] bg-[#f7f9f8] px-3 py-2 text-xs font-semibold text-[#1f2d2b] hover:bg-[#f3f6f5]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e7e5] bg-white px-3.5 py-1.5 text-xs font-semibold tabular-nums text-[#475654] transition hover:border-[#0f6b64] hover:text-[#0f6b64]"
               title="Pause / Resume 45-min session timer"
             >
               <Clock className="h-3.5 w-3.5 text-[#0f6b64]" />
-              <span>
-                {formatTimer(elapsedSeconds)} / 45:00
-              </span>
+              <span>{formatTimer(elapsedSeconds)} / 45:00</span>
             </button>
             <button
               type="button"
               onClick={() => setPrintOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#d3dcd9] bg-white px-3.5 py-2 text-xs font-semibold text-[#1f2d2b] transition hover:bg-[#f7f9f8]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e7e5] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#475654] transition hover:border-[#0f6b64] hover:text-[#111c1b]"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>{t.printUnit}</span>
@@ -237,29 +233,29 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
             <button
               type="button"
               onClick={() => setAiOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#111c1b] px-4 py-2 text-xs font-semibold text-[#cce9e4] shadow-sm transition hover:bg-[#0f6b64]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#111c1b] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0f6b64]"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 text-[#cce9e4]" />
               <span>{t.practiceWithAi}</span>
             </button>
           </div>
-        </div>
+        </header>
 
-        {/* Unit Rail for same CEFR level */}
+        {/* Minimal Horizontal Unit Switcher */}
         {siblingUnits.length > 1 && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs print:hidden">
             {siblingUnits.map((u) => {
               const active = u.id === unit.id;
               return (
                 <Link
                   key={u.id}
                   href={`/learn/${encodeURIComponent(u.level)}/${encodeURIComponent(u.id)}`}
-                  className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`border-b-2 pb-1 font-semibold transition ${
                     active
-                      ? "border-stone-900 bg-[#111c1b] text-white"
+                      ? "border-[#0f6b64] text-[#0f6b64]"
                       : u.track === "review"
-                        ? "border-[#9ec8c1] bg-[#eaf4f2] text-[#0f6b64] hover:bg-[#e3f1ef]"
-                        : "border-[#e2e7e5] bg-white text-[#475654] hover:border-[#0f6b64]"
+                        ? "border-transparent text-[#0f6b64]/80 hover:border-[#bedcd7]"
+                        : "border-transparent text-[#687774] hover:text-[#111c1b]"
                   }`}
                 >
                   {u.label} · {u.topic}
@@ -269,121 +265,109 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
           </div>
         )}
 
-        {/* Phase 1: Input */}
-        <AudioPlayer
-          unitTitle={unit.title}
-          passage={unit.passage}
-          listenCount={progress.listenCount}
-          shadowCount={progress.shadowCount}
-          audioCompleted={progress.audioCompleted}
-          onListenComplete={() => patchProgress({ listenDelta: 1 })}
-          onShadowComplete={() => patchProgress({ shadowDelta: 1 })}
-          onMarkComplete={() =>
-            patchProgress({
-              audioCompleted: !progress.audioCompleted,
-              sessionSeconds: elapsedSeconds,
-            })
-          }
-          onBoundaryChar={setActiveCharOffset}
-          jumpRequest={jumpRequest}
-        />
-
-        <PassageReader
-          passage={unit.passage}
-          vocabulary={unit.vocabulary}
-          grammarFocus={unit.grammarFocus}
-          activeCharOffset={activeCharOffset}
-          onJumpToOffset={(remainingText, charOffset) =>
-            setJumpRequest({
-              id: Date.now(),
-              text: remainingText,
-              charOffset,
-            })
-          }
-        />
-
-        {/* Phase 2: Output Tabs */}
-        <section className="space-y-4">
-          <div className="flex flex-wrap gap-2 border-b border-[#e2e7e5] pb-3">
-            <button
-              type="button"
-              onClick={() => setActiveTab("vocabulary")}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                activeTab === "vocabulary"
-                  ? "bg-[#111c1b] text-white"
-                  : "bg-white text-[#475654] ring-1 ring-[#e2e7e5] hover:bg-[#f7f9f8]"
-              }`}
-            >
-              {t.tabVocabulary} ({unit.vocabulary.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("tracking")}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                activeTab === "tracking"
-                  ? "bg-emerald-700 text-white"
-                  : "bg-white text-[#475654] ring-1 ring-[#e2e7e5] hover:bg-[#f7f9f8]"
-              }`}
-            >
-              {t.tabWordTracking} ({summary.activatedWords}/{summary.totalWords})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("prompts")}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                activeTab === "prompts"
-                  ? "bg-[#0f6b64] text-white"
-                  : "bg-white text-[#475654] ring-1 ring-[#e2e7e5] hover:bg-[#f7f9f8]"
-              }`}
-            >
-              {t.tabSpeakingPrompts} ({unit.speakingPrompts.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("dictation")}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                activeTab === "dictation"
-                  ? "bg-[#0f6b64] text-white"
-                  : "bg-white text-[#475654] ring-1 ring-[#e2e7e5] hover:bg-[#f7f9f8]"
-              }`}
-            >
-              Listen &amp; Type
-            </button>
-          </div>
-
-          {activeTab === "vocabulary" && (
-            <VocabularySection vocabulary={unit.vocabulary} />
-          )}
-
-          {activeTab === "tracking" && (
-            <WordTrackingGrid
-              vocabulary={unit.vocabulary}
-              tracking={tracking}
-              onSetWordUses={handleSetWordUses}
-              onSaveExampleUsed={handleSaveExampleUsed}
-              onOpenPrint={() => setPrintOpen(true)}
-            />
-          )}
-
-          {activeTab === "prompts" && (
-            <SpeakingPrompts
-              prompts={unit.speakingPrompts}
-              vocabulary={unit.vocabulary}
-              onSendToAi={(promptText) => {
-                setQueuedPrompt(promptText);
-                setAiOpen(true);
-              }}
-            />
-          )}
-
-          {activeTab === "dictation" && (
-            <ListenAndType
+        {/* TRUE SPLIT-PANE STUDIO: Left Reading Room | Right Active Workbench */}
+        <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <div className="lg:sticky lg:top-24">
+            <PassageReader
               passage={unit.passage}
               vocabulary={unit.vocabulary}
+              grammarFocus={unit.grammarFocus}
+              activeCharOffset={activeCharOffset}
+              onJumpToOffset={(remainingText, charOffset) =>
+                setJumpRequest({
+                  id: Date.now(),
+                  text: remainingText,
+                  charOffset,
+                })
+              }
             />
-          )}
-        </section>
+          </div>
+
+          <section className="space-y-5">
+            {/* Unified Hairline Tabs (every active tab uses #0f6b64 underline!) */}
+            <div className="flex flex-wrap items-center gap-5 border-b border-[#e2e7e5] print:hidden">
+              {(
+                [
+                  ["vocabulary", `${t.tabVocabulary} (${unit.vocabulary.length})`],
+                  ["tracking", `${t.tabWordTracking} (${summary.activatedWords}/${summary.totalWords})`],
+                  ["prompts", `${t.tabSpeakingPrompts} (${unit.speakingPrompts.length})`],
+                  ["dictation", "Listen & Type"],
+                ] as const
+              ).map(([tabKey, label]) => {
+                const active = activeTab === tabKey;
+                return (
+                  <button
+                    key={tabKey}
+                    type="button"
+                    onClick={() => setActiveTab(tabKey)}
+                    className={`relative whitespace-nowrap pb-3 text-xs font-semibold transition sm:text-sm ${
+                      active
+                        ? "text-[#0f6b64]"
+                        : "text-[#687774] hover:text-[#111c1b]"
+                    }`}
+                  >
+                    <span>{label}</span>
+                    {active && (
+                      <span className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-[#0f6b64]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeTab === "vocabulary" && (
+              <VocabularySection vocabulary={unit.vocabulary} />
+            )}
+
+            {activeTab === "tracking" && (
+              <WordTrackingGrid
+                vocabulary={unit.vocabulary}
+                tracking={tracking}
+                onSetWordUses={handleSetWordUses}
+                onSaveExampleUsed={handleSaveExampleUsed}
+                onOpenPrint={() => setPrintOpen(true)}
+              />
+            )}
+
+            {activeTab === "prompts" && (
+              <SpeakingPrompts
+                prompts={unit.speakingPrompts}
+                vocabulary={unit.vocabulary}
+                onSendToAi={(promptText) => {
+                  setQueuedPrompt(promptText);
+                  setAiOpen(true);
+                }}
+              />
+            )}
+
+            {activeTab === "dictation" && (
+              <ListenAndType
+                passage={unit.passage}
+                vocabulary={unit.vocabulary}
+              />
+            )}
+          </section>
+        </div>
       </div>
+
+      {/* Slim Docked Studio Audio Transport Bar */}
+      <AudioPlayer
+        unitTitle={unit.title}
+        passage={unit.passage}
+        listenCount={progress.listenCount}
+        shadowCount={progress.shadowCount}
+        audioCompleted={progress.audioCompleted}
+        onListenComplete={() => patchProgress({ listenDelta: 1 })}
+        onShadowComplete={() => patchProgress({ shadowDelta: 1 })}
+        onMarkComplete={() =>
+          patchProgress({
+            audioCompleted: !progress.audioCompleted,
+            sessionSeconds: elapsedSeconds,
+          })
+        }
+        onBoundaryChar={setActiveCharOffset}
+        jumpRequest={jumpRequest}
+      />
 
       <AiStudyPartner
         unit={unit}

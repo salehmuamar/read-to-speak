@@ -56,12 +56,12 @@ export default function PlacementTestPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-stone-900">
+        <h1 className="text-2xl font-bold text-[#111c1b]">
           {locale === "ar"
             ? "اختبار تحديد المستوى (A2 → C1)"
             : "Vocabulary Placement Test (A2 → C1)"}
         </h1>
-        <p className="mt-1 text-sm text-stone-600">
+        <p className="mt-1 text-sm text-[#475654]">
           {locale === "ar"
             ? "اختر الكلمة الأنسب للسياق في كل جملة لتحديد أفضل نقطة بداية لك."
             : "Choose the word that fits each context best to find your recommended starting tier."}
@@ -76,17 +76,17 @@ export default function PlacementTestPage() {
               Score: {result.score} / {result.total}
             </span>
           </div>
-          <h2 className="mt-2 text-2xl font-bold text-stone-900">
+          <h2 className="mt-2 text-2xl font-bold text-[#111c1b]">
             Recommended Level: {result.recommendedLevel}
           </h2>
-          <p className="mt-1 text-sm text-stone-700">
+          <p className="mt-1 text-sm text-[#475654]">
             {locale === "ar" ? result.arabicSummary : result.summary}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             {isSignedIn ? (
               <Link
                 href={`/learn/${encodeURIComponent(recommendedInfo.id)}/${encodeURIComponent(recommendedInfo.previewUnitId)}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#111c1b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f6b64]"
               >
                 <span>
                   {locale === "ar"
@@ -99,9 +99,9 @@ export default function PlacementTestPage() {
               <>
                 <Link
                   href={`/account?next=${encodeURIComponent(`/learn/${recommendedInfo.id}/${recommendedInfo.previewUnitId}`)}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#111c1b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f6b64]"
                 >
-                  <Lock className="h-4 w-4 text-amber-300" />
+                  <Lock className="h-4 w-4 text-[#cce9e4]" />
                   <span>
                     {locale === "ar"
                       ? `أنشئ حساباً مجانياً لحفظ مستوى ${recommendedInfo.id} وفتح الـ 36 وحدة`
@@ -124,7 +124,7 @@ export default function PlacementTestPage() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#d3dcd9] bg-white px-4 py-2.5 text-sm font-semibold text-[#475654] hover:bg-[#f7f9f8]"
             >
               <RotateCcw className="h-4 w-4" />
               <span>{locale === "ar" ? "إعادة الاختبار" : "Retake Test"}</span>
@@ -137,16 +137,16 @@ export default function PlacementTestPage() {
         {PLACEMENT_QUESTIONS.map((q, qIdx) => (
           <div
             key={q.id}
-            className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
+            className="rounded-2xl border border-[#e2e7e5] bg-white p-5 shadow-sm"
             dir="ltr"
           >
-            <div className="flex items-center justify-between text-xs font-bold text-stone-400">
+            <div className="flex items-center justify-between text-xs font-bold text-[#84928f]">
               <span>Question {qIdx + 1} of {PLACEMENT_QUESTIONS.length}</span>
-              <span className="rounded bg-stone-100 px-2 py-0.5 text-stone-600">
+              <span className="rounded bg-[#f3f6f5] px-2 py-0.5 text-[#475654]">
                 {q.level}
               </span>
             </div>
-            <p className="mt-2 text-base font-medium text-stone-900">
+            <p className="mt-2 text-base font-medium text-[#111c1b]">
               {q.sentence}
             </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -171,8 +171,8 @@ export default function PlacementTestPage() {
                         : isWrongSelected
                           ? "border-rose-500 bg-rose-50 text-rose-900"
                           : selected
-                            ? "border-stone-900 bg-stone-900 text-white"
-                            : "border-stone-200 bg-stone-50 text-stone-800 hover:border-amber-400"
+                            ? "border-stone-900 bg-[#111c1b] text-white"
+                            : "border-[#e2e7e5] bg-[#f7f9f8] text-[#1f2d2b] hover:border-[#0f6b64]"
                     }`}
                   >
                     {option}
@@ -181,7 +181,7 @@ export default function PlacementTestPage() {
               })}
             </div>
             {result && (
-              <p className="mt-2.5 text-xs text-stone-600">{q.explanation}</p>
+              <p className="mt-2.5 text-xs text-[#475654]">{q.explanation}</p>
             )}
           </div>
         ))}
@@ -193,7 +193,7 @@ export default function PlacementTestPage() {
             type="button"
             disabled={!allAnswered}
             onClick={handleSubmit}
-            className="rounded-xl bg-amber-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-700 disabled:opacity-40"
+            className="rounded-xl bg-[#0f6b64] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0b534d] disabled:opacity-40"
           >
             {allAnswered
               ? "See My Level"

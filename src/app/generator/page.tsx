@@ -59,12 +59,12 @@ export default function GeneratorPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-stone-900">
+        <h1 className="text-2xl font-bold text-[#111c1b]">
           {locale === "ar"
             ? "مولّد الوحدات الذكي (AI Unit Generator)"
             : "AI Unit Generator"}
         </h1>
-        <p className="mt-1 text-sm text-stone-600">
+        <p className="mt-1 text-sm text-[#475654]">
           {locale === "ar"
             ? "أنشئ عدداً غير محدود من وحدات Read to Speak لأي مستوى وموضوع، كاملة بالقطعة والمفردات وأسئلة التحدث."
             : "Create unlimited Read to Speak units for any CEFR level and topic — complete with passage, grammar focus, vocabulary, and speaking prompts."}
@@ -73,10 +73,10 @@ export default function GeneratorPage() {
 
       <form
         onSubmit={handleGenerate}
-        className="space-y-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm"
+        className="space-y-4 rounded-3xl border border-[#e2e7e5] bg-white p-6 shadow-sm"
       >
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-stone-600">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#475654]">
             Target CEFR Level
           </label>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -87,8 +87,8 @@ export default function GeneratorPage() {
                 onClick={() => setLevel(l.id)}
                 className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                   level === l.id
-                    ? "bg-stone-900 text-white"
-                    : "border border-stone-200 bg-stone-50 text-stone-700 hover:border-stone-400"
+                    ? "bg-[#111c1b] text-white"
+                    : "border border-[#e2e7e5] bg-[#f7f9f8] text-[#475654] hover:border-[#0f6b64]"
                 }`}
               >
                 {l.id}
@@ -100,7 +100,7 @@ export default function GeneratorPage() {
         <div>
           <label
             htmlFor="topic-input"
-            className="block text-xs font-bold uppercase tracking-wider text-stone-600"
+            className="block text-xs font-bold uppercase tracking-wider text-[#475654]"
           >
             Topic
           </label>
@@ -111,7 +111,7 @@ export default function GeneratorPage() {
             onChange={(e) => setTopic(e.target.value)}
             placeholder="e.g., Remote work, Building deep focus, Managing money..."
             dir="ltr"
-            className="mt-2 w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 text-sm text-stone-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-[#d3dcd9] bg-[#f7f9f8] px-4 py-3 text-sm text-[#111c1b] focus:border-[#0f6b64] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -124,7 +124,7 @@ export default function GeneratorPage() {
         <button
           type="submit"
           disabled={loading || topic.trim().length < 2}
-          className="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-700 disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#0f6b64] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0b534d] disabled:opacity-40"
         >
           <Sparkles className="h-4 w-4" />
           <span>{loading ? "Generating Unit..." : "Generate Complete Unit"}</span>
@@ -137,13 +137,13 @@ export default function GeneratorPage() {
             <div className="text-xs font-bold uppercase tracking-wide text-emerald-800">
               Ready · {createdUnit.level}
             </div>
-            <div className="mt-0.5 text-lg font-bold text-stone-900">
+            <div className="mt-0.5 text-lg font-bold text-[#111c1b]">
               {createdUnit.title}
             </div>
           </div>
           <Link
             href={`/learn/${encodeURIComponent(createdUnit.level)}/${encodeURIComponent(createdUnit.id)}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-stone-800"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#111c1b] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0f6b64]"
           >
             <span>Open Unit Workspace</span>
             <ArrowRight className="h-4 w-4" />
@@ -153,7 +153,7 @@ export default function GeneratorPage() {
 
       {customUnits.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg font-bold text-stone-900">
+          <h2 className="text-lg font-bold text-[#111c1b]">
             Saved Custom Units ({customUnits.length})
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -161,17 +161,17 @@ export default function GeneratorPage() {
               <Link
                 key={unit.id}
                 href={`/learn/${encodeURIComponent(unit.level)}/${encodeURIComponent(unit.id)}`}
-                className="flex items-center justify-between rounded-2xl border border-stone-200 bg-white p-4 shadow-sm transition hover:border-amber-400"
+                className="flex items-center justify-between rounded-2xl border border-[#e2e7e5] bg-white p-4 shadow-sm transition hover:border-[#0f6b64]"
               >
                 <div>
-                  <div className="text-xs font-bold text-amber-800">
+                  <div className="text-xs font-bold text-[#0f6b64]">
                     {unit.level} · {unit.topic}
                   </div>
-                  <div className="mt-0.5 font-bold text-stone-900">
+                  <div className="mt-0.5 font-bold text-[#111c1b]">
                     {unit.title}
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-stone-400" />
+                <ArrowRight className="h-4 w-4 text-[#84928f]" />
               </Link>
             ))}
           </div>

@@ -172,13 +172,13 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
   return (
     <div className="space-y-6">
       {isGuestPreview && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-950 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#bedcd7] bg-[#eaf4f2] px-4 py-3 text-xs font-semibold text-[#111c1b] print:hidden">
           <span>
             ✨ Free Sample Preview — Explore this full B1 lesson. Create a free account to save your progress and unlock all 36 units, Grammar Library & AI Unit Generator.
           </span>
           <Link
             href={`/account?next=${encodeURIComponent(`/learn/${unit.level}/${unit.id}`)}`}
-            className="rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800"
+            className="rounded-xl bg-[#111c1b] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0f6b64]"
           >
             Create Free Account
           </Link>
@@ -193,24 +193,24 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
 
       <div className={`space-y-6 ${printOpen ? "hidden" : ""}`}>
         {/* Top Breadcrumb + 45-min Session Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#e2e7e5] bg-white p-4 shadow-sm">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 text-stone-600 transition hover:bg-stone-100 hover:text-stone-900"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#e2e7e5] text-[#475654] transition hover:bg-[#f3f6f5] hover:text-[#111c1b]"
               aria-label="Back to levels"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-amber-700">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-[#0f6b64]">
                 <span>{unit.level}</span>
                 <span>·</span>
                 <span>Unit {unit.label}</span>
                 <span>·</span>
                 <span>{unit.topic}</span>
               </div>
-              <h1 className="text-xl font-bold text-stone-900">{unit.title}</h1>
+              <h1 className="text-xl font-bold text-[#111c1b]">{unit.title}</h1>
             </div>
           </div>
 
@@ -218,10 +218,10 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
             <button
               type="button"
               onClick={() => setTimerRunning((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-100"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2e7e5] bg-[#f7f9f8] px-3 py-2 text-xs font-semibold text-[#1f2d2b] hover:bg-[#f3f6f5]"
               title="Pause / Resume 45-min session timer"
             >
-              <Clock className="h-3.5 w-3.5 text-amber-700" />
+              <Clock className="h-3.5 w-3.5 text-[#0f6b64]" />
               <span>
                 {formatTimer(elapsedSeconds)} / 45:00
               </span>
@@ -229,7 +229,7 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
             <button
               type="button"
               onClick={() => setPrintOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 transition hover:bg-stone-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#d3dcd9] bg-white px-3.5 py-2 text-xs font-semibold text-[#1f2d2b] transition hover:bg-[#f7f9f8]"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>{t.printUnit}</span>
@@ -237,7 +237,7 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
             <button
               type="button"
               onClick={() => setAiOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2 text-xs font-semibold text-amber-300 shadow-sm transition hover:bg-stone-800"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#111c1b] px-4 py-2 text-xs font-semibold text-[#cce9e4] shadow-sm transition hover:bg-[#0f6b64]"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>{t.practiceWithAi}</span>
@@ -256,10 +256,10 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
                   href={`/learn/${encodeURIComponent(u.level)}/${encodeURIComponent(u.id)}`}
                   className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? "border-stone-900 bg-stone-900 text-white"
+                      ? "border-stone-900 bg-[#111c1b] text-white"
                       : u.track === "review"
-                        ? "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
-                        : "border-stone-200 bg-white text-stone-700 hover:border-stone-400"
+                        ? "border-[#9ec8c1] bg-[#eaf4f2] text-[#0f6b64] hover:bg-[#e3f1ef]"
+                        : "border-[#e2e7e5] bg-white text-[#475654] hover:border-[#0f6b64]"
                   }`}
                 >
                   {u.label} · {u.topic}
@@ -304,14 +304,14 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
 
         {/* Phase 2: Output Tabs */}
         <section className="space-y-4">
-          <div className="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+          <div className="flex flex-wrap gap-2 border-b border-[#e2e7e5] pb-3">
             <button
               type="button"
               onClick={() => setActiveTab("vocabulary")}
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                 activeTab === "vocabulary"
-                  ? "bg-stone-900 text-white"
-                  : "bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50"
+                  ? "bg-[#111c1b] text-white"
+                  : "bg-white text-[#475654] ring-1 ring-[#e2e7e5] hover:bg-[#f7f9f8]"
               }`}
             >
               {t.tabVocabulary} ({unit.vocabulary.length})
@@ -322,7 +322,7 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                 activeTab === "tracking"
                   ? "bg-emerald-700 text-white"
-                  : "bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50"
+                  : "bg-white text-[#475654] ring-1 ring-[#e2e7e5] hover:bg-[#f7f9f8]"
               }`}
             >
               {t.tabWordTracking} ({summary.activatedWords}/{summary.totalWords})
@@ -332,8 +332,8 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
               onClick={() => setActiveTab("prompts")}
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                 activeTab === "prompts"
-                  ? "bg-amber-600 text-white"
-                  : "bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50"
+                  ? "bg-[#0f6b64] text-white"
+                  : "bg-white text-[#475654] ring-1 ring-[#e2e7e5] hover:bg-[#f7f9f8]"
               }`}
             >
               {t.tabSpeakingPrompts} ({unit.speakingPrompts.length})
@@ -343,8 +343,8 @@ export function UnitWorkspace({ unit, siblingUnits }: UnitWorkspaceProps) {
               onClick={() => setActiveTab("dictation")}
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                 activeTab === "dictation"
-                  ? "bg-sky-700 text-white"
-                  : "bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50"
+                  ? "bg-[#0f6b64] text-white"
+                  : "bg-white text-[#475654] ring-1 ring-[#e2e7e5] hover:bg-[#f7f9f8]"
               }`}
             >
               Listen &amp; Type

@@ -41,9 +41,9 @@ export default function RootLayout({
       dir="ltr"
       className={`${inter.variable} ${newsreader.variable} ${ibmArabic.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#f7f4ec] text-stone-900 selection:bg-amber-200/70">
+      <body className="min-h-full bg-[var(--canvas)] text-[var(--ink)] selection:bg-[#d8eeeb] selection:text-[#111c1b]">
         <LocaleProvider>
-          <Suspense fallback={<div className="h-[61px] border-b border-stone-200/80 bg-[#faf8f4]" />}>
+          <Suspense fallback={<div className="h-[61px] border-b border-[#e2e7e5] bg-[#fbfbf9]" />}>
             <Navbar />
           </Suspense>
           <main className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 print:max-w-none print:p-0">

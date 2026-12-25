@@ -11,7 +11,7 @@ export const CEFR_LEVELS: LevelInfo[] = [
     wordsPerUnit: 20,
     books: ["A2 Foundation (01–10)", "A2 Continuation (11–20)"],
     previewUnitId: "a2-unit-11",
-    colorClass: "bg-emerald-600",
+    colorClass: "bg-[#2f8078]",
   },
   {
     id: "B1",
@@ -23,7 +23,7 @@ export const CEFR_LEVELS: LevelInfo[] = [
     wordsPerUnit: 15,
     books: ["B1 Core (01–12)", "B1 Continuation (13–24)"],
     previewUnitId: "b1-unit-01",
-    colorClass: "bg-amber-600",
+    colorClass: "bg-[#0f6b64]",
   },
   {
     id: "B1+",
@@ -35,7 +35,7 @@ export const CEFR_LEVELS: LevelInfo[] = [
     wordsPerUnit: 15,
     books: ["B1+ Bridge (01–12)", "B1+ Continuation (13–24)"],
     previewUnitId: "b1plus-unit-01",
-    colorClass: "bg-orange-600",
+    colorClass: "bg-[#0c5c56]",
   },
   {
     id: "B2",
@@ -47,7 +47,7 @@ export const CEFR_LEVELS: LevelInfo[] = [
     wordsPerUnit: 15,
     books: ["B2 Advanced (01–12)", "B2 Continuation (13–24)"],
     previewUnitId: "b2-unit-01",
-    colorClass: "bg-sky-600",
+    colorClass: "bg-[#0b4b47]",
   },
   {
     id: "B2+",
@@ -59,7 +59,7 @@ export const CEFR_LEVELS: LevelInfo[] = [
     wordsPerUnit: 15,
     books: ["B2+ Near-Advanced (01–12)", "B2+ Continuation (13–24)"],
     previewUnitId: "b2plus-unit-01",
-    colorClass: "bg-indigo-600",
+    colorClass: "bg-[#153937]",
   },
   {
     id: "C1",
@@ -71,7 +71,7 @@ export const CEFR_LEVELS: LevelInfo[] = [
     wordsPerUnit: 15,
     books: ["C1 Mastery (01–12)", "C1 Continuation (13–24)"],
     previewUnitId: "c1-unit-01",
-    colorClass: "bg-rose-700",
+    colorClass: "bg-[#111c1b]",
   },
 ];
 

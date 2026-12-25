@@ -76,7 +76,7 @@ export function SpeakingPrompts({
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-stone-600">{t.promptsInstruction}</p>
+      <p className="text-sm text-[#475654]">{t.promptsInstruction}</p>
 
       {voiceError && (
         <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-800">
@@ -90,22 +90,22 @@ export function SpeakingPrompts({
           return (
             <div
               key={idx}
-              className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-4 shadow-sm"
+              className="flex flex-col justify-between rounded-2xl border border-[#e2e7e5] bg-white p-4 shadow-sm"
             >
               <div className="flex items-start gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-xs font-bold text-amber-900">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#e3f1ef] text-xs font-bold text-[#0f6b64]">
                   0{idx + 1}
                 </span>
-                <p className="text-sm font-medium leading-relaxed text-stone-900" dir="ltr">
+                <p className="text-sm font-medium leading-relaxed text-[#111c1b]" dir="ltr">
                   {prompt}
                 </p>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-stone-100 pt-3 print:hidden">
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#edf0ef] pt-3 print:hidden">
                 <button
                   type="button"
                   onClick={() => speakText(prompt, 0.95)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#e2e7e5] bg-[#f7f9f8] px-2.5 py-1.5 text-xs font-medium text-[#475654] hover:bg-[#f3f6f5]"
                 >
                   <Volume2 className="h-3.5 w-3.5" />
                   <span>Listen</span>
@@ -116,7 +116,7 @@ export function SpeakingPrompts({
                   className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     recordingThis
                       ? "bg-rose-600 text-white"
-                      : "bg-stone-900 text-white hover:bg-stone-800"
+                      : "bg-[#111c1b] text-white hover:bg-[#0f6b64]"
                   }`}
                 >
                   {recordingThis ? (
@@ -131,7 +131,7 @@ export function SpeakingPrompts({
                 <button
                   type="button"
                   onClick={() => onSendToAi(`Let's practice this prompt: "${prompt}"`)}
-                  className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-900 ring-1 ring-amber-200 hover:bg-amber-100"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#eaf4f2] px-2.5 py-1.5 text-xs font-semibold text-[#0f6b64] ring-1 ring-[#bedcd7] hover:bg-[#e3f1ef]"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>AI</span>
@@ -139,7 +139,7 @@ export function SpeakingPrompts({
               </div>
 
               {activePromptIdx === idx && transcript && (
-                <div className="mt-3 rounded-xl bg-stone-50 p-3 text-xs text-stone-800" dir="ltr">
+                <div className="mt-3 rounded-xl bg-[#f7f9f8] p-3 text-xs text-[#1f2d2b]" dir="ltr">
                   <p className="font-medium">&ldquo;{transcript}&rdquo;</p>
                   {detected.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1">
@@ -167,7 +167,7 @@ export function SpeakingPrompts({
                       onClick={() =>
                         setPronReport(evaluatePronunciation(prompt, transcript))
                       }
-                      className="inline-flex items-center gap-1 rounded-lg bg-sky-700 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-sky-800"
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#0f6b64] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-sky-800"
                     >
                       <Award className="h-3 w-3" />
                       <span>Pronunciation Score</span>
@@ -175,8 +175,8 @@ export function SpeakingPrompts({
                   </div>
 
                   {pronReport && (
-                    <div className="mt-3 space-y-2 rounded-lg border border-sky-200 bg-sky-50/70 p-2.5">
-                      <div className="flex items-center justify-between text-[11px] font-bold text-sky-900">
+                    <div className="mt-3 space-y-2 rounded-lg border border-[#bedcd7] bg-[#eaf4f2]/70 p-2.5">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#0f6b64]">
                         <span>Pronunciation Clarity</span>
                         <span>{pronReport.overallScore}%</span>
                       </div>
@@ -188,8 +188,8 @@ export function SpeakingPrompts({
                               item.status === "clear"
                                 ? "bg-emerald-100 text-emerald-900"
                                 : item.status === "close"
-                                  ? "bg-amber-100 text-amber-900"
-                                  : "bg-stone-200 text-stone-600"
+                                  ? "bg-[#e3f1ef] text-[#0f6b64]"
+                                  : "bg-stone-200 text-[#475654]"
                             }`}
                           >
                             {item.expected}

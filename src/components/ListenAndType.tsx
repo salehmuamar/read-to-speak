@@ -104,10 +104,10 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
   };
 
   return (
-    <div className="space-y-5 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+    <div className="space-y-5 rounded-2xl border border-[#e2e7e5] bg-white p-5 shadow-sm sm:p-6">
       {/* Mode switcher + Speed */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
-        <div className="flex gap-1.5 rounded-xl bg-stone-100 p-1 text-xs font-semibold">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#edf0ef] pb-4">
+        <div className="flex gap-1.5 rounded-xl bg-[#f3f6f5] p-1 text-xs font-semibold">
           <button
             type="button"
             onClick={() => {
@@ -117,8 +117,8 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
             }}
             className={`rounded-lg px-3.5 py-2 transition ${
               mode === "dictation"
-                ? "bg-stone-900 text-white shadow-xs"
-                : "text-stone-600 hover:text-stone-900"
+                ? "bg-[#111c1b] text-white shadow-xs"
+                : "text-[#475654] hover:text-[#111c1b]"
             }`}
           >
             {locale === "ar"
@@ -134,8 +134,8 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
             }}
             className={`rounded-lg px-3.5 py-2 transition ${
               mode === "dictogloss"
-                ? "bg-stone-900 text-white shadow-xs"
-                : "text-stone-600 hover:text-stone-900"
+                ? "bg-[#111c1b] text-white shadow-xs"
+                : "text-[#475654] hover:text-[#111c1b]"
             }`}
           >
             {locale === "ar"
@@ -145,8 +145,8 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <span className="font-semibold text-stone-500">Speed:</span>
-          <div className="flex rounded-lg bg-stone-100 p-0.5">
+          <span className="font-semibold text-[#687774]">Speed:</span>
+          <div className="flex rounded-lg bg-[#f3f6f5] p-0.5">
             {SPEEDS.map((opt) => (
               <button
                 key={opt}
@@ -154,8 +154,8 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
                 onClick={() => setSpeed(opt)}
                 className={`rounded-md px-2.5 py-1 font-semibold transition ${
                   speed === opt
-                    ? "bg-white text-stone-900 shadow-xs"
-                    : "text-stone-600 hover:text-stone-900"
+                    ? "bg-white text-[#111c1b] shadow-xs"
+                    : "text-[#475654] hover:text-[#111c1b]"
                 }`}
               >
                 {opt}x
@@ -180,12 +180,12 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
                     onClick={() => handleGoSentence(idx)}
                     className={`flex h-7 w-7 items-center justify-center rounded-lg border text-xs font-bold transition ${
                       active
-                        ? "border-stone-900 bg-stone-900 text-white"
+                        ? "border-stone-900 bg-[#111c1b] text-white"
                         : done
                           ? done.scorePercent >= 80
                             ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                            : "border-amber-300 bg-amber-50 text-amber-800"
-                          : "border-stone-200 bg-stone-50 text-stone-600 hover:border-stone-400"
+                            : "border-[#9ec8c1] bg-[#eaf4f2] text-[#0f6b64]"
+                          : "border-[#e2e7e5] bg-[#f7f9f8] text-[#475654] hover:border-[#0f6b64]"
                     }`}
                   >
                     {idx + 1}
@@ -205,7 +205,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
             <button
               type="button"
               onClick={() => handlePlay(currentSentence)}
-              className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#111c1b] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f6b64]"
             >
               {isPlaying ? (
                 <Square className="h-4 w-4 fill-current" />
@@ -226,7 +226,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
             <button
               type="button"
               onClick={() => setShowHint((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#9ec8c1] bg-[#eaf4f2] px-3.5 py-2.5 text-xs font-semibold text-[#0f6b64] hover:bg-[#e3f1ef]"
             >
               <Lightbulb className="h-3.5 w-3.5" />
               <span>{locale === "ar" ? "تلميح" : "Hint"}</span>
@@ -235,7 +235,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
             <button
               type="button"
               onClick={() => setShowAnswer((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2e7e5] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#475654] hover:bg-[#f7f9f8]"
             >
               {showAnswer ? (
                 <EyeOff className="h-3.5 w-3.5" />
@@ -256,7 +256,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
 
           {showHint && (
             <div
-              className="rounded-xl bg-amber-50/70 px-4 py-2.5 font-mono text-sm tracking-wide text-amber-950 ring-1 ring-amber-200"
+              className="rounded-xl bg-[#f3f8f7] px-4 py-2.5 font-mono text-sm tracking-wide text-[#111c1b] ring-1 ring-[#bedcd7]"
               dir="ltr"
             >
               {buildSentenceHint(currentSentence)}
@@ -265,7 +265,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
 
           {showAnswer && (
             <div
-              className="rounded-xl bg-stone-50 px-4 py-2.5 text-sm font-medium text-stone-800 ring-1 ring-stone-200"
+              className="rounded-xl bg-[#f7f9f8] px-4 py-2.5 text-sm font-medium text-[#1f2d2b] ring-1 ring-[#e2e7e5]"
               dir="ltr"
             >
               {currentSentence}
@@ -278,7 +278,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
             rows={3}
             dir="ltr"
             placeholder="Type exactly what you hear..."
-            className="w-full rounded-xl border border-stone-300 bg-stone-50 p-3.5 text-sm text-stone-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-[#d3dcd9] bg-[#f7f9f8] p-3.5 text-sm text-[#111c1b] focus:border-[#0f6b64] focus:bg-white focus:outline-none"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -302,7 +302,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
                     return copy;
                   });
                 }}
-                className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#d3dcd9] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#475654] hover:bg-[#f7f9f8]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>{locale === "ar" ? "إعادة" : "Retry"}</span>
@@ -313,7 +313,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
               <button
                 type="button"
                 onClick={() => handleGoSentence(sentenceIdx + 1)}
-                className="rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-stone-800"
+                className="rounded-xl bg-[#111c1b] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0f6b64]"
               >
                 {locale === "ar" ? "الجملة التالية ←" : "Next Sentence →"}
               </button>
@@ -321,16 +321,16 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
           </div>
 
           {currentResult && (
-            <div className="space-y-3 rounded-2xl border border-stone-200 bg-[#f7f4ec] p-4">
+            <div className="space-y-3 rounded-2xl border border-[#e2e7e5] bg-[#fbfbf9] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-lg font-bold text-stone-900">
+                <div className="text-lg font-bold text-[#111c1b]">
                   Score:{" "}
                   <span
                     className={
                       currentResult.scorePercent >= 80
                         ? "text-emerald-700"
                         : currentResult.scorePercent >= 50
-                          ? "text-amber-700"
+                          ? "text-[#0f6b64]"
                           : "text-rose-700"
                     }
                   >
@@ -341,13 +341,13 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
                   <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
                     ✓ {currentResult.correctCount} correct
                   </span>
-                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-amber-800">
+                  <span className="rounded-full bg-[#e3f1ef] px-2.5 py-0.5 text-[#0f6b64]">
                     ~ {currentResult.typoCount} typo
                   </span>
                   <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-rose-800">
                     - {currentResult.missingCount} missing
                   </span>
-                  <span className="rounded-full bg-stone-200 px-2.5 py-0.5 text-stone-700">
+                  <span className="rounded-full bg-stone-200 px-2.5 py-0.5 text-[#475654]">
                     + {currentResult.extraCount} extra
                   </span>
                 </div>
@@ -370,7 +370,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
                       <span
                         key={i}
                         title={`Expected: ${tok.expected}`}
-                        className="rounded-md bg-amber-100 px-2 py-0.5 font-medium text-amber-950 ring-1 ring-amber-300"
+                        className="rounded-md bg-[#e3f1ef] px-2 py-0.5 font-medium text-[#111c1b] ring-1 ring-amber-300"
                       >
                         <span className="line-through opacity-60">
                           {tok.actual}
@@ -407,9 +407,9 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
       {/* Mode 2: Dictogloss (Write What You Understood) */}
       {mode === "dictogloss" && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50/70 p-4 text-xs text-sky-950">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#bedcd7] bg-[#eaf4f2]/70 p-4 text-xs text-sky-950">
             <div className="flex items-start gap-2.5">
-              <Headphones className="mt-0.5 h-4 w-4 shrink-0 text-sky-700" />
+              <Headphones className="mt-0.5 h-4 w-4 shrink-0 text-[#0f6b64]" />
               <p>
                 {locale === "ar"
                   ? "استمع للقطعة كاملة واكتب بأسلوبك ما فهمته مع أكبر عدد ممكن من كلمات الوحدة، ثم قارن تغطيتك بالنص الأصلي."
@@ -419,7 +419,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
             <button
               type="button"
               onClick={() => handlePlay(passage.join(" "))}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2 text-xs font-semibold text-white hover:bg-stone-800"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#111c1b] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0f6b64]"
             >
               {isPlaying ? (
                 <Square className="h-3.5 w-3.5 fill-current" />
@@ -436,7 +436,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
             rows={5}
             dir="ltr"
             placeholder="Write what you understood from the passage in your own words..."
-            className="w-full rounded-xl border border-stone-300 bg-stone-50 p-4 text-sm leading-relaxed text-stone-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-[#d3dcd9] bg-[#f7f9f8] p-4 text-sm leading-relaxed text-[#111c1b] focus:border-[#0f6b64] focus:bg-white focus:outline-none"
           />
 
           <div className="flex flex-wrap gap-2">
@@ -452,7 +452,7 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
             <button
               type="button"
               onClick={() => setShowOriginalInSummary((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#d3dcd9] bg-white px-4 py-2.5 text-xs font-semibold text-[#475654] hover:bg-[#f7f9f8]"
             >
               {showOriginalInSummary ? (
                 <EyeOff className="h-3.5 w-3.5" />
@@ -466,15 +466,15 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
           </div>
 
           {dictoglossResult && (
-            <div className="space-y-4 rounded-2xl border border-stone-200 bg-[#f7f4ec] p-5">
+            <div className="space-y-4 rounded-2xl border border-[#e2e7e5] bg-[#fbfbf9] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-lg font-bold text-stone-900">
+                <div className="text-lg font-bold text-[#111c1b]">
                   Key Word Coverage:{" "}
                   <span className="text-emerald-700">
                     {dictoglossResult.coveragePercent}%
                   </span>
                 </div>
-                <span className="text-xs font-semibold text-stone-600">
+                <span className="text-xs font-semibold text-[#475654]">
                   {dictoglossResult.matchedWords.length} / {vocabulary.length}{" "}
                   target words · {dictoglossResult.wordCount} words written
                 </span>
@@ -520,14 +520,14 @@ export function ListenAndType({ passage, vocabulary }: ListenAndTypeProps) {
 
           {showOriginalInSummary && (
             <div className="grid gap-4 md:grid-cols-2" dir="ltr">
-              <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 text-xs leading-relaxed text-stone-800">
-                <div className="mb-1.5 font-bold uppercase tracking-wider text-stone-500">
+              <div className="rounded-xl border border-[#e2e7e5] bg-[#f7f9f8] p-4 text-xs leading-relaxed text-[#1f2d2b]">
+                <div className="mb-1.5 font-bold uppercase tracking-wider text-[#687774]">
                   Your Version
                 </div>
                 <p>{summaryText || "—"}</p>
               </div>
-              <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 text-xs leading-relaxed text-stone-800">
-                <div className="mb-1.5 font-bold uppercase tracking-wider text-amber-800">
+              <div className="rounded-xl border border-[#bedcd7] bg-[#f3f8f7] p-4 text-xs leading-relaxed text-[#1f2d2b]">
+                <div className="mb-1.5 font-bold uppercase tracking-wider text-[#0f6b64]">
                   Original Passage
                 </div>
                 <div className="space-y-1.5">

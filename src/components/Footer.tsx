@@ -2,7 +2,7 @@
 
 import { MessageCircle } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
-import { PenguinLogo } from "./PenguinLogo";
+import { BrandMark } from "./BrandMark";
 
 const WHATSAPP_NUMBER_DISPLAY = "+962 78 041 6659";
 const WHATSAPP_URL = "https://wa.me/962780416659";
@@ -12,15 +12,15 @@ export function Footer() {
   const { locale } = useLocale();
 
   return (
-    <footer className="mt-16 border-t border-stone-200 bg-white/80 print:hidden">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-stone-600 sm:px-6">
+    <footer className="mt-16 border-t border-[#e2e7e5] bg-white print:hidden">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-[#687774] sm:px-6">
         <div className="flex flex-wrap items-center gap-2.5">
-          <PenguinLogo className="h-7 w-7 rounded-lg p-1" />
-          <span className="font-serif text-sm font-bold text-stone-900">
-            Read <span className="font-normal italic text-amber-700">to</span> Speak
+          <BrandMark className="h-7 w-7 rounded-lg p-1.5" />
+          <span className="font-serif text-sm font-bold text-[#111c1b]">
+            Read <span className="font-normal italic text-[#0f6b64]">to</span> Speak
           </span>
-          <span>·</span>
-          <span className="font-medium text-stone-700">
+          <span className="text-[#c8d0ce]">·</span>
+          <span className="font-medium text-[#475654]">
             {locale === "ar" ? "تطوير: Saleh Muamar" : "Built by Saleh Muamar"}
           </span>
         </div>
@@ -31,7 +31,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Saleh Muamar on LinkedIn"
-            className="group inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1.5 font-semibold text-sky-800 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white hover:shadow-md"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-[#e2e7e5] bg-[#f3f6f5] px-3.5 py-1.5 font-semibold text-[#111c1b] transition duration-200 hover:-translate-y-0.5 hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white"
           >
             <svg
               viewBox="0 0 24 24"
@@ -48,7 +48,7 @@ export function Footer() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 font-semibold text-emerald-800 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-emerald-600 hover:bg-emerald-600 hover:text-white hover:shadow-md"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-[#bedcd7] bg-[#eaf4f2] px-3.5 py-1.5 font-semibold text-[#0f6b64] transition duration-200 hover:-translate-y-0.5 hover:border-[#0f6b64] hover:bg-[#0f6b64] hover:text-white"
           >
             <MessageCircle className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110" />
             <span>WhatsApp: {WHATSAPP_NUMBER_DISPLAY}</span>

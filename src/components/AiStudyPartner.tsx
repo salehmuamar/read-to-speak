@@ -159,16 +159,16 @@ export function AiStudyPartner({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-stone-950/40 backdrop-blur-[1px] print:hidden">
-      <div className="flex h-full w-full max-w-lg flex-col bg-[#faf8f4] shadow-2xl">
-        <div className="flex items-start justify-between border-b border-stone-200 bg-white px-5 py-4">
+      <div className="flex h-full w-full max-w-lg flex-col bg-[#f3f6f5] shadow-2xl">
+        <div className="flex items-start justify-between border-b border-[#e2e7e5] bg-white px-5 py-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-stone-900 text-amber-300">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#111c1b] text-[#cce9e4]">
                 <Sparkles className="h-4 w-4" />
               </span>
-              <h2 className="text-base font-bold text-stone-900">{t.aiTitle}</h2>
+              <h2 className="text-base font-bold text-[#111c1b]">{t.aiTitle}</h2>
             </div>
-            <p className="mt-1 text-xs text-stone-500">{t.aiSubtitle}</p>
+            <p className="mt-1 text-xs text-[#687774]">{t.aiSubtitle}</p>
           </div>
           <div className="flex items-center gap-1">
             <button
@@ -177,8 +177,8 @@ export function AiStudyPartner({
               title="Toggle voice reply"
               className={`rounded-lg p-2 text-xs transition ${
                 autoSpeak
-                  ? "bg-amber-100 text-amber-900"
-                  : "text-stone-400 hover:bg-stone-100"
+                  ? "bg-[#e3f1ef] text-[#0f6b64]"
+                  : "text-[#84928f] hover:bg-[#f3f6f5]"
               }`}
             >
               <AudioLines className="h-4 w-4" />
@@ -187,7 +187,7 @@ export function AiStudyPartner({
               type="button"
               onClick={handleClear}
               title="Clear conversation"
-              className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-rose-600"
+              className="rounded-lg p-2 text-[#84928f] hover:bg-[#f3f6f5] hover:text-rose-600"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -195,7 +195,7 @@ export function AiStudyPartner({
               type="button"
               onClick={onClose}
               aria-label="Close AI Study Partner"
-              className="rounded-lg p-2 text-stone-500 hover:bg-stone-100 hover:text-stone-900"
+              className="rounded-lg p-2 text-[#687774] hover:bg-[#f3f6f5] hover:text-[#111c1b]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -203,7 +203,7 @@ export function AiStudyPartner({
         </div>
 
         {mode === "local" && (
-          <div className="border-b border-amber-200 bg-amber-50 px-5 py-2 text-[11px] font-medium text-amber-900">
+          <div className="border-b border-[#bedcd7] bg-[#eaf4f2] px-5 py-2 text-[11px] font-medium text-[#0f6b64]">
             {t.aiModeLocal}
           </div>
         )}
@@ -211,7 +211,7 @@ export function AiStudyPartner({
         <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
           {messages.length === 0 && (
             <div className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#687774]">
                 Quick Starters
               </p>
               <div className="grid gap-2">
@@ -220,7 +220,7 @@ export function AiStudyPartner({
                     key={starter}
                     type="button"
                     onClick={() => sendMessage(starter)}
-                    className="rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-left text-xs font-medium text-stone-800 shadow-sm transition hover:border-amber-400 hover:bg-amber-50"
+                    className="rounded-xl border border-[#e2e7e5] bg-white px-3.5 py-2.5 text-left text-xs font-medium text-[#1f2d2b] shadow-sm transition hover:border-[#0f6b64] hover:bg-[#eaf4f2]"
                     dir="ltr"
                   >
                     {starter}
@@ -238,15 +238,15 @@ export function AiStudyPartner({
               <div
                 className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${
                   msg.role === "user"
-                    ? "bg-stone-900 text-white"
-                    : "border border-stone-200 bg-white text-stone-900"
+                    ? "bg-[#111c1b] text-white"
+                    : "border border-[#e2e7e5] bg-white text-[#111c1b]"
                 }`}
                 dir="ltr"
               >
                 <p>{msg.content}</p>
 
                 {msg.role === "assistant" && (
-                  <div className="mt-2.5 space-y-2 border-t border-stone-100 pt-2.5 text-xs">
+                  <div className="mt-2.5 space-y-2 border-t border-[#edf0ef] pt-2.5 text-xs">
                     {msg.detectedWords.length > 0 && (
                       <div className="rounded-lg bg-emerald-50 p-2 text-emerald-900">
                         <div className="font-semibold">{t.aiDetectedWords}:</div>
@@ -271,7 +271,7 @@ export function AiStudyPartner({
                     )}
 
                     {msg.naturalUpgrade && (
-                      <div className="rounded-lg bg-amber-50 p-2 text-amber-950">
+                      <div className="rounded-lg bg-[#eaf4f2] p-2 text-[#111c1b]">
                         <div className="font-semibold">{t.aiNaturalUpgrade}:</div>
                         <p className="mt-0.5 italic">&ldquo;{msg.naturalUpgrade}&rdquo;</p>
                       </div>
@@ -280,7 +280,7 @@ export function AiStudyPartner({
                     <button
                       type="button"
                       onClick={() => speakText(msg.content, 1)}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-500 hover:text-stone-900"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#687774] hover:text-[#111c1b]"
                     >
                       <Volume2 className="h-3 w-3" />
                       <span>Replay Voice</span>
@@ -292,7 +292,7 @@ export function AiStudyPartner({
           ))}
 
           {loading && (
-            <div className="text-xs font-medium text-stone-500">
+            <div className="text-xs font-medium text-[#687774]">
               Coach is reviewing your sentence...
             </div>
           )}
@@ -310,7 +310,7 @@ export function AiStudyPartner({
             e.preventDefault();
             sendMessage(input);
           }}
-          className="border-t border-stone-200 bg-white p-4"
+          className="border-t border-[#e2e7e5] bg-white p-4"
         >
           <div className="flex items-center gap-2">
             <button
@@ -320,7 +320,7 @@ export function AiStudyPartner({
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition ${
                 isRecording
                   ? "animate-pulse bg-rose-600 text-white"
-                  : "border border-stone-300 bg-stone-50 text-stone-700 hover:border-amber-500 hover:bg-amber-50"
+                  : "border border-[#d3dcd9] bg-[#f7f9f8] text-[#475654] hover:border-amber-500 hover:bg-[#eaf4f2]"
               }`}
             >
               {isRecording ? (
@@ -335,12 +335,12 @@ export function AiStudyPartner({
               onChange={(e) => setInput(e.target.value)}
               placeholder={t.aiPlaceholder}
               dir="ltr"
-              className="flex-1 rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-900 focus:border-amber-500 focus:bg-white focus:outline-none"
+              className="flex-1 rounded-xl border border-[#d3dcd9] bg-[#f7f9f8] px-3.5 py-2.5 text-sm text-[#111c1b] focus:border-[#0f6b64] focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-stone-900 text-white transition hover:bg-stone-800 disabled:opacity-40"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111c1b] text-white transition hover:bg-[#0f6b64] disabled:opacity-40"
               aria-label={t.aiSend}
             >
               <Send className="h-4 w-4" />

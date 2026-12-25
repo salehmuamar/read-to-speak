@@ -148,10 +148,10 @@ export default function MethodPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-stone-900">
+          <h1 className="text-2xl font-bold text-[#111c1b]">
             {locale === "ar" ? "جولة المنهج التفاعلية" : "Interactive Method Tour"}
           </h1>
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-[#475654]">
             {locale === "ar"
               ? "كيف يشتغل نظام Read to Speak خطوة بخطوة"
               : "How the Read to Speak system works step-by-step"}
@@ -159,7 +159,7 @@ export default function MethodPage() {
         </div>
         <Link
           href="/learn/B1/b1-unit-01"
-          className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-stone-800"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#111c1b] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f6b64]"
         >
           <span>{locale === "ar" ? "ابدأ التطبيق الآن" : "Try B1 Core Unit 01"}</span>
           <ArrowRight className="h-4 w-4" />
@@ -167,7 +167,7 @@ export default function MethodPage() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
-        <aside className="space-y-2 rounded-2xl border border-stone-200 bg-white p-3 shadow-sm">
+        <aside className="space-y-2 rounded-2xl border border-[#e2e7e5] bg-white p-3 shadow-sm">
           {TOUR_LESSONS.map((lesson, idx) => (
             <button
               key={lesson.num}
@@ -175,13 +175,13 @@ export default function MethodPage() {
               onClick={() => setSelectedIdx(idx)}
               className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-sm font-semibold transition ${
                 idx === selectedIdx
-                  ? "bg-stone-900 text-white"
-                  : "text-stone-700 hover:bg-stone-100"
+                  ? "bg-[#111c1b] text-white"
+                  : "text-[#475654] hover:bg-[#f3f6f5]"
               }`}
             >
               <span
                 className={`text-xs font-bold ${
-                  idx === selectedIdx ? "text-amber-300" : "text-stone-400"
+                  idx === selectedIdx ? "text-[#cce9e4]" : "text-[#84928f]"
                 }`}
               >
                 {lesson.num}
@@ -191,12 +191,12 @@ export default function MethodPage() {
           ))}
         </aside>
 
-        <section className="space-y-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+        <section className="space-y-6 rounded-3xl border border-[#e2e7e5] bg-white p-6 shadow-sm sm:p-8">
           <div className="grid gap-2 sm:grid-cols-4">
             {active.kpis.map((kpi) => (
               <div
                 key={kpi}
-                className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-center text-xs font-bold text-stone-800"
+                className="rounded-xl border border-[#e2e7e5] bg-[#f7f9f8] px-3 py-2 text-center text-xs font-bold text-[#1f2d2b]"
               >
                 {kpi}
               </div>
@@ -204,13 +204,13 @@ export default function MethodPage() {
           </div>
 
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-amber-700">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#0f6b64]">
               Lesson {active.num} of 06
             </div>
-            <h2 className="mt-1 text-2xl font-bold text-stone-900">
+            <h2 className="mt-1 text-2xl font-bold text-[#111c1b]">
               {locale === "ar" ? active.arTitle : active.title}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-stone-600">
+            <p className="mt-3 text-sm leading-relaxed text-[#475654]">
               {locale === "ar" ? active.arSummary : active.summary}
             </p>
           </div>
@@ -227,12 +227,12 @@ export default function MethodPage() {
             ))}
           </ul>
 
-          <div className="flex items-center justify-between border-t border-stone-100 pt-4">
+          <div className="flex items-center justify-between border-t border-[#edf0ef] pt-4">
             <button
               type="button"
               disabled={selectedIdx === 0}
               onClick={() => setSelectedIdx((i) => Math.max(0, i - 1))}
-              className="rounded-xl border border-stone-300 px-4 py-2 text-xs font-semibold text-stone-700 disabled:opacity-40"
+              className="rounded-xl border border-[#d3dcd9] px-4 py-2 text-xs font-semibold text-[#475654] disabled:opacity-40"
             >
               Previous
             </button>
@@ -241,7 +241,7 @@ export default function MethodPage() {
               onClick={() =>
                 setSelectedIdx((i) => (i + 1) % TOUR_LESSONS.length)
               }
-              className="rounded-xl bg-amber-600 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+              className="rounded-xl bg-[#0f6b64] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0b534d]"
             >
               {selectedIdx === TOUR_LESSONS.length - 1 ? "Restart Tour" : "Next Step →"}
             </button>

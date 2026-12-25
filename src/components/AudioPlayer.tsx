@@ -250,10 +250,10 @@ export function AudioPlayer({
   };
 
   return (
-    <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm print:hidden">
+    <section className="rounded-2xl border border-[#e2e7e5] bg-white p-5 shadow-sm print:hidden">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0f6b64]">
             <span className="inline-flex items-center gap-1.5">
               <Headphones className="h-3.5 w-3.5" />
               <span>{t.nowListening}</span>
@@ -271,17 +271,17 @@ export function AudioPlayer({
               </span>
             </span>
           </div>
-          <h2 className="mt-1 font-serif text-xl font-semibold text-stone-900">
+          <h2 className="mt-1 font-serif text-xl font-semibold text-[#111c1b]">
             {unitTitle}
           </h2>
-          <p className="mt-0.5 text-xs text-stone-500">{t.listenTip}</p>
+          <p className="mt-0.5 text-xs text-[#687774]">{t.listenTip}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-full bg-amber-50 px-3 py-1 font-semibold text-amber-900 ring-1 ring-amber-200">
+          <span className="rounded-full bg-[#eaf4f2] px-3 py-1 font-semibold text-[#0f6b64] ring-1 ring-[#bedcd7]">
             Listens: {listenCount} / 5
           </span>
-          <span className="rounded-full bg-sky-50 px-3 py-1 font-semibold text-sky-900 ring-1 ring-sky-200">
+          <span className="rounded-full bg-[#eaf4f2] px-3 py-1 font-semibold text-[#0f6b64] ring-1 ring-[#bedcd7]">
             Shadow: {shadowCount}
           </span>
           <button
@@ -290,7 +290,7 @@ export function AudioPlayer({
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold transition ${
               audioCompleted
                 ? "bg-emerald-600 text-white"
-                : "border border-stone-300 bg-white text-stone-700 hover:border-emerald-500 hover:text-emerald-700"
+                : "border border-[#d3dcd9] bg-white text-[#475654] hover:border-emerald-500 hover:text-emerald-700"
             }`}
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
@@ -307,7 +307,7 @@ export function AudioPlayer({
           type="button"
           onClick={handleTogglePlay}
           aria-label={isPlaying && !isShadowing ? "Pause audio" : "Play audio"}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal-700 text-white shadow-sm ring-4 ring-amber-200/80 transition hover:bg-teal-800"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal-700 text-white shadow-sm ring-4 ring-[#bedcd7]/80 transition hover:bg-teal-800"
         >
           {isLoading && !isShadowing ? (
             <Loader2 className="h-5 w-5 animate-spin" />
@@ -341,7 +341,7 @@ export function AudioPlayer({
                 : undefined
             }
           />
-          <div className="mt-1.5 flex items-center justify-between font-mono text-[11px] font-medium tabular-nums text-stone-500">
+          <div className="mt-1.5 flex items-center justify-between font-mono text-[11px] font-medium tabular-nums text-[#687774]">
             <span>{formatTime(currentTime)}</span>
             <span>{duration > 0 ? formatTime(duration) : "--:--"}</span>
           </div>
@@ -352,7 +352,7 @@ export function AudioPlayer({
           onClick={handleRestart}
           title={t.restart}
           aria-label={t.restart}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-teal-800 transition hover:border-teal-400 hover:bg-teal-50"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e2e7e5] bg-white text-teal-800 transition hover:border-teal-400 hover:bg-teal-50"
         >
           <RotateCcw className="h-4 w-4" />
         </button>
@@ -364,8 +364,8 @@ export function AudioPlayer({
           onClick={handleToggleShadow}
           className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
             isShadowing
-              ? "bg-sky-600 text-white"
-              : "border border-sky-300 bg-sky-50 text-sky-900 hover:bg-sky-100"
+              ? "bg-[#0f6b64] text-white"
+              : "border border-sky-300 bg-[#eaf4f2] text-[#0f6b64] hover:bg-sky-100"
           }`}
         >
           <Repeat className="h-3.5 w-3.5" />
@@ -382,15 +382,15 @@ export function AudioPlayer({
         </button>
 
         {currentLoop > 0 && isPlaying && !isShadowing && (
-          <span className="text-xs font-medium text-stone-500">
+          <span className="text-xs font-medium text-[#687774]">
             Loop {currentLoop} / {repeatTarget}
           </span>
         )}
       </div>
 
       {isShadowing && (
-        <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50/70 p-3.5 text-sm text-sky-950">
-          <div className="flex items-center justify-between text-xs font-semibold text-sky-700">
+        <div className="mt-4 rounded-xl border border-[#bedcd7] bg-[#eaf4f2]/70 p-3.5 text-sm text-sky-950">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#0f6b64]">
             <span>
               Shadowing sentence {shadowSentenceIdx + 1} / {sentences.length}
             </span>
@@ -408,9 +408,9 @@ export function AudioPlayer({
         </div>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-stone-100 pt-4 text-xs">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#edf0ef] pt-4 text-xs">
         <div className="flex items-center gap-2">
-          <label htmlFor="voice-select" className="font-semibold text-stone-600">
+          <label htmlFor="voice-select" className="font-semibold text-[#475654]">
             {locale === "ar" ? "الصوت:" : "Voice:"}
           </label>
           <select
@@ -425,7 +425,7 @@ export function AudioPlayer({
               }
             }}
             dir="ltr"
-            className="rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-stone-800 focus:border-amber-500 focus:outline-none"
+            className="rounded-lg border border-[#e2e7e5] bg-[#f7f9f8] px-2.5 py-1.5 text-xs font-semibold text-[#1f2d2b] focus:border-[#0f6b64] focus:outline-none"
           >
             {NEURAL_VOICES.map((voice) => (
               <option key={voice.id} value={voice.id}>
@@ -437,8 +437,8 @@ export function AudioPlayer({
 
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-stone-600">{t.speed}:</span>
-            <div className="flex rounded-lg bg-stone-100 p-0.5">
+            <span className="font-semibold text-[#475654]">{t.speed}:</span>
+            <div className="flex rounded-lg bg-[#f3f6f5] p-0.5">
               {SPEEDS.map((option) => (
                 <button
                   key={option}
@@ -450,8 +450,8 @@ export function AudioPlayer({
                   }}
                   className={`rounded-md px-2.5 py-1 font-semibold transition ${
                     speed === option
-                      ? "bg-white text-stone-900 shadow-sm"
-                      : "text-stone-600 hover:text-stone-900"
+                      ? "bg-white text-[#111c1b] shadow-sm"
+                      : "text-[#475654] hover:text-[#111c1b]"
                   }`}
                 >
                   {option}x
@@ -461,8 +461,8 @@ export function AudioPlayer({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-stone-600">{t.repeat}:</span>
-            <div className="flex rounded-lg bg-stone-100 p-0.5">
+            <span className="font-semibold text-[#475654]">{t.repeat}:</span>
+            <div className="flex rounded-lg bg-[#f3f6f5] p-0.5">
               {REPEATS.map((option) => (
                 <button
                   key={option}
@@ -473,8 +473,8 @@ export function AudioPlayer({
                   }}
                   className={`rounded-md px-2.5 py-1 font-semibold transition ${
                     repeatTarget === option
-                      ? "bg-white text-stone-900 shadow-sm"
-                      : "text-stone-600 hover:text-stone-900"
+                      ? "bg-white text-[#111c1b] shadow-sm"
+                      : "text-[#475654] hover:text-[#111c1b]"
                   }`}
                 >
                   {option}x
@@ -485,7 +485,7 @@ export function AudioPlayer({
         </div>
       </div>
 
-      <p className="mt-3 text-xs text-stone-500">{t.quickTip}</p>
+      <p className="mt-3 text-xs text-[#687774]">{t.quickTip}</p>
     </section>
   );
 }

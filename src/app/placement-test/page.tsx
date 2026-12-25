@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Lock, RotateCcw } from "lucide-react";
 import { PLACEMENT_QUESTIONS } from "@/data/curriculum/placement";
@@ -22,6 +22,18 @@ export default function PlacementTestPage() {
   const [currentIdx, setCurrentIdx] = useState<number>(0);
   const [result, setResult] = useState<PlacementResult | null>(null);
   const [isSignedIn, setIsSignedIn] = useState<boolean>(false);
+  const autoAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearAutoAdvance = () => {
+    if (autoAdvanceRef.current) {
+      clearTimeout(autoAdvanceRef.current);
+      autoAdvanceRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => clearAutoAdvance();
+  }, []);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -35,6 +47,7 @@ export default function PlacementTestPage() {
   const total = PLACEMENT_QUESTIONS.length;
   const answeredCount = answers.filter((a) => a >= 0).length;
   const allAnswered = answeredCount === total;
+  const firstUnansweredIdx = answers.findIndex((a) => a < 0);
   const currentQ = PLACEMENT_QUESTIONS[currentIdx];
 
   const handleSubmit = () => {
@@ -173,8 +186,35 @@ export default function PlacementTestPage() {
         <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#e2e7e5]">
           <div
             className="h-full bg-[#0f6b64] transition-all duration-300"
-            style={{ width: `${((currentIdx + 1) / total) * 100}%` }}
+            style={{ width: `${(answeredCount / total) * 100}%` }}
           />
+        </div>
+        {/* Clickable question progress dots so skipped questions are obvious & reachable */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-1" dir="ltr">
+          {PLACEMENT_QUESTIONS.map((q, idx) => {
+            const isCurrent = idx === currentIdx;
+            const isAnswered = answers[idx] >= 0;
+            return (
+              <button
+                key={q.id}
+                type="button"
+                onClick={() => {
+                  clearAutoAdvance();
+                  setCurrentIdx(idx);
+                }}
+                aria-label={`Go to question ${idx + 1}`}
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-semibold transition ${
+                  isCurrent
+                    ? "bg-[#111c1b] text-white"
+                    : isAnswered
+                      ? "bg-[#eaf4f2] text-[#0f6b64] ring-1 ring-[#bedcd7]"
+                      : "bg-white text-[#687774] ring-1 ring-[#e2e7e5] hover:ring-[#0f6b64]"
+                }`}
+              >
+                {idx + 1}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -192,11 +232,15 @@ export default function PlacementTestPage() {
                 key={option}
                 type="button"
                 onClick={() => {
+                  clearAutoAdvance();
                   setAnswers((prev) =>
                     prev.map((val, i) => (i === currentIdx ? optIdx : val)),
                   );
                   if (currentIdx < total - 1) {
-                    setTimeout(() => setCurrentIdx((i) => Math.min(total - 1, i + 1)), 180);
+                    autoAdvanceRef.current = setTimeout(() => {
+                      autoAdvanceRef.current = null;
+                      setCurrentIdx((i) => Math.min(total - 1, i + 1));
+                    }, 220);
                   }
                 }}
                 className={`flex w-full items-center justify-between px-3 py-4 text-left text-base transition ${
@@ -223,17 +267,35 @@ export default function PlacementTestPage() {
         <button
           type="button"
           disabled={currentIdx === 0}
-          onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+          onClick={() => {
+            clearAutoAdvance();
+            setCurrentIdx((i) => Math.max(0, i - 1));
+          }}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#475654] transition hover:text-[#111c1b] disabled:opacity-35"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>{locale === "ar" ? "السابق" : "Previous"}</span>
         </button>
 
-        {currentIdx < total - 1 ? (
+        {allAnswered ? (
           <button
             type="button"
-            onClick={() => setCurrentIdx((i) => Math.min(total - 1, i + 1))}
+            onClick={() => {
+              clearAutoAdvance();
+              handleSubmit();
+            }}
+            className="inline-flex items-center gap-2 rounded-full bg-[#0f6b64] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0b534d]"
+          >
+            <span>{locale === "ar" ? "اعرض مستواي" : "See My Level"}</span>
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        ) : currentIdx < total - 1 ? (
+          <button
+            type="button"
+            onClick={() => {
+              clearAutoAdvance();
+              setCurrentIdx((i) => Math.min(total - 1, i + 1));
+            }}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#111c1b] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f6b64]"
           >
             <span>{locale === "ar" ? "التالي" : "Next"}</span>
@@ -242,16 +304,16 @@ export default function PlacementTestPage() {
         ) : (
           <button
             type="button"
-            disabled={!allAnswered}
-            onClick={handleSubmit}
-            className="inline-flex items-center gap-2 rounded-full bg-[#0f6b64] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0b534d] disabled:opacity-40"
+            onClick={() => {
+              clearAutoAdvance();
+              if (firstUnansweredIdx >= 0) setCurrentIdx(firstUnansweredIdx);
+            }}
+            className="inline-flex items-center gap-2 rounded-full bg-[#111c1b] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f6b64]"
           >
             <span>
-              {allAnswered
-                ? locale === "ar"
-                  ? "اعرض مستواي"
-                  : "See My Level"
-                : `${answeredCount}/${total} answered`}
+              {locale === "ar"
+                ? `انتقل للسؤال الناقص (${firstUnansweredIdx + 1}) · ${answeredCount}/${total}`
+                : `Go to Q${firstUnansweredIdx + 1} · ${answeredCount}/${total}`}
             </span>
           </button>
         )}
